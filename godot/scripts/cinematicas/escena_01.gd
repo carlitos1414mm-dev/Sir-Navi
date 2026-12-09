@@ -24,6 +24,7 @@ signal paso_cambiado(paso: int)
 
 const Dialogos = preload("res://scripts/dialogos.gd")
 const AudioScript = preload("res://scripts/audio.gd")
+const VozCinematica = preload("res://scripts/cinematicas/voz_cinematica.gd")
 const MapaTiles = preload("res://scripts/mapa_tiles.gd")
 const EstadoJuego = preload("res://scripts/estado_juego.gd")
 const Guardado = preload("res://scripts/guardado.gd")
@@ -102,6 +103,10 @@ var _circulo: AnimatedSprite2D
 var _halo: AnimatedSprite2D
 var _dialogos: Control
 var _audio: Node
+var _voz: Node
+# Contador 1-based de pasos DIALOGO ya mostrados: es el "indice"
+# con el que el manifiesto resuelve cada clip.
+var _contador_dialogo := 0
 var _boton_saltar: Button
 var _titulo_fondo: ColorRect
 var _titulo_principal: Label
@@ -127,6 +132,11 @@ func _ready() -> void:
 	_audio = AudioScript.new()
 	_audio.name = "Audio"
 	add_child(_audio)
+	# Voz grabada: su propio reproductor ("Voz"), distinto de los
+	# jugadores de musica y efectos de AudioScript.
+	_voz = VozCinematica.new()
+	_voz.name = "Voz"
+	add_child(_voz)
 	_audio.musica_tierra("espana")
 	_reproducir()
 
@@ -436,6 +446,9 @@ func _construir_ui() -> void:
 
 func _al_dialogo_cerrado() -> void:
 	_dialogo_cerrado = true
+	# El toque que cierra el dialogo detiene su clip.
+	if _voz != null:
+		_voz.detener()
 
 
 func _al_saltar() -> void:
@@ -445,6 +458,8 @@ func _al_saltar() -> void:
 	# El flag es publico y vale desde el instante del salto.
 	fue_saltada = true
 	_generacion += 1
+	if _voz != null:
+		_voz.detener()
 	if _dialogos != null and _dialogos.esta_activa():
 		_dialogos._cerrar()
 	_mostrar_titulo()
@@ -469,6 +484,7 @@ func _terminar_despues_de(segundos: float) -> void:
 
 func _reproducir() -> void:
 	var gen := _generacion
+	_contador_dialogo = 0
 	for i in range(PASOS.size()):
 		if gen != _generacion:
 			return
@@ -508,6 +524,9 @@ func _ejecutar_paso(paso: Dictionary, gen: int) -> void:
 			await _caminar(paso, gen)
 		"DIALOGO":
 			_dialogo_cerrado = false
+			_contador_dialogo += 1
+			if _voz != null:
+				_voz.reproducir_dialogo("escena_01", _contador_dialogo)
 			_dialogos.mostrar_secuencia({
 				"nombre": String(paso.get("nombre", "")),
 				"retrato": String(paso.get("retrato", "")),
@@ -663,6 +682,8 @@ func _terminar() -> void:
 		return
 	terminada = true
 	fue_saltada = _saltado
+	if _voz != null:
+		_voz.detener()
 	_audio.parar_musica()
 	if modo_standalone:
 		_fin_panel.visible = true

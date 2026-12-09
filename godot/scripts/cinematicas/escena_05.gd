@@ -19,6 +19,10 @@ const CENTRO_ARENA := Vector2(384, 256)
 const POS_NAVI := Vector2(368, 368)
 
 
+func _id_escena() -> String:
+	return "escena_05"
+
+
 func _guion() -> Array:
 	return [
 		{"tipo": "ESCENA", "escena": "arena", "duracion": 0.6},

@@ -113,6 +113,17 @@ func _construir() -> void:
 	subtitulo.add_theme_constant_override("outline_size", 8)
 	add_child(subtitulo)
 
+	# Beta 1: etiqueta pequena bajo el titulo, mismo dorado del menu.
+	var version_beta := Label.new()
+	version_beta.name = "VersionBeta"
+	version_beta.text = "Beta 1"
+	version_beta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	version_beta.add_theme_font_size_override("font_size", 18)
+	version_beta.add_theme_color_override("font_color", COLOR_TITULO)
+	version_beta.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	version_beta.add_theme_constant_override("outline_size", 6)
+	add_child(version_beta)
+
 	_boton_nueva = _crear_boton("Nueva partida")
 	_boton_nueva.pressed.connect(_al_nueva_partida)
 	add_child(_boton_nueva)
@@ -148,6 +159,17 @@ func _construir() -> void:
 	pie.add_theme_constant_override("outline_size", 6)
 	add_child(pie)
 
+	# Derechos al pie, en letra pequena, sin tapar los controles.
+	var pie_derechos := Label.new()
+	pie_derechos.name = "PieDerechos"
+	pie_derechos.text = "© 2026 Carlos Macías — Todos los derechos reservados"
+	pie_derechos.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pie_derechos.add_theme_font_size_override("font_size", 14)
+	pie_derechos.add_theme_color_override("font_color", Color(0.8, 0.78, 0.7))
+	pie_derechos.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	pie_derechos.add_theme_constant_override("outline_size", 6)
+	add_child(pie_derechos)
+
 	_construir_panel_libre()
 	_construir_modal()
 	_boton_nueva.grab_focus()
@@ -177,12 +199,23 @@ func _actualizar_layout() -> void:
 		if hijo.name == "Titulo":
 			hijo.position = Vector2(0, 72)
 			hijo.size = Vector2(vp.x, 96)
-		elif hijo.name == "Subtitulo":
+		elif hijo.name == "VersionBeta":
+			# Bajo el titulo, antes del subtitulo.
 			hijo.position = Vector2(0, 168)
+			hijo.size = Vector2(vp.x, 28)
+		elif hijo.name == "Subtitulo":
+			hijo.position = Vector2(0, 198)
 			hijo.size = Vector2(vp.x, 40)
 		elif hijo.name == "Pie":
-			hijo.position = Vector2(0, vp.y - 44)
+			# Mas arriba que antes: el pie de derechos va debajo y
+			# la fuente tiene ascenso/descenso grandes (la caja de
+			# una linea de 18 px mide 54 px); asi ni la cola de la
+			# "p" de "opción" roza la linea de derechos.
+			hijo.position = Vector2(0, vp.y - 92)
 			hijo.size = Vector2(vp.x, 30)
+		elif hijo.name == "PieDerechos":
+			hijo.position = Vector2(0, vp.y - 34)
+			hijo.size = Vector2(vp.x, 24)
 	var y := 260.0
 	for boton in [_boton_nueva, _boton_cargar, _boton_libre]:
 		boton.position = Vector2((vp.x - 480) / 2, y)

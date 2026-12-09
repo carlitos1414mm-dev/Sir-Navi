@@ -55,6 +55,16 @@ func _nombre_jefe() -> String:
 	return String(DatosDialogos.jefe(region_id).get("nombre", "Jefe"))
 
 
+func _id_escena() -> String:
+	return "escena_03"
+
+
+# La ceremonia en curso manda en la voz: las entradas de jefe del
+# manifiesto llevan "tierra" y solo suena la de esta region.
+func _tierra_voz() -> String:
+	return region_id
+
+
 func _guion() -> Array:
 	var lineas: Array = HABLADO.get(region_id, HABLADO["espana"])
 	return [

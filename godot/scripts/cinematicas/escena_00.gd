@@ -28,6 +28,10 @@ const CENTRO_SALON := Vector2(384, 208)
 var _maestros: Array = []
 
 
+func _id_escena() -> String:
+	return "escena_00"
+
+
 func _guion() -> Array:
 	return [
 		{"tipo": "ESCENA", "escena": "salon", "duracion": 0.6},

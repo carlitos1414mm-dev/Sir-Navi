@@ -1,0 +1,424 @@
+{
+  "escena_00": [
+    {
+      "indice": 1,
+      "archivo": "res://assets/voces/cinematica/escena_00_01.mp3",
+      "personaje": "Narrador",
+      "voz": "vdc_6534_es_mx",
+      "velocidad": 90,
+      "texto": "Hace mucho tiempo, el mundo era un solo imperio: el Imperio del Tablero."
+    },
+    {
+      "indice": 2,
+      "archivo": "res://assets/voces/cinematica/escena_00_02.mp3",
+      "personaje": "Narrador",
+      "voz": "vdc_6534_es_mx",
+      "velocidad": 90,
+      "texto": "No era un imperio de ejércitos, sino de jugadores. Ninguna disputa se resolvía con la guerra: ni una frontera, ni una deuda, ni un trono."
+    },
+    {
+      "indice": 3,
+      "archivo": "res://assets/voces/cinematica/escena_00_03.mp3",
+      "personaje": "Maestro del Consejo",
+      "voz": "vdc_5723_es_mx",
+      "velocidad": 80,
+      "texto": "Todo se decidía en el tablero, con sesenta y cuatro casillas y doce piezas por bando. Quien ganaba en el tablero, ganaba en la vida. Las damas no eran un juego: eran la ley."
+    },
+    {
+      "indice": 4,
+      "archivo": "res://assets/voces/cinematica/escena_00_04.mp3",
+      "personaje": "Narrador",
+      "voz": "vdc_6534_es_mx",
+      "velocidad": 90,
+      "texto": "El Consejo de los Doce escribió las reglas, y el hechizo que multiplica al luchador en doce copias, una por cada pieza."
+    },
+    {
+      "indice": 5,
+      "archivo": "res://assets/voces/cinematica/escena_00_05.mp3",
+      "personaje": "Narrador",
+      "voz": "vdc_6534_es_mx",
+      "velocidad": 90,
+      "texto": "Mas el Imperio no cayó por una guerra, sino por una discusión sobre las reglas."
+    },
+    {
+      "indice": 6,
+      "archivo": "res://assets/voces/cinematica/escena_00_06.mp3",
+      "personaje": "Maestro del norte",
+      "voz": "vdc_3756_es_mx",
+      "velocidad": 80,
+      "texto": "Una ficha ha de poder capturar hacia atrás. Negarlo es negar el juego."
+    },
+    {
+      "indice": 7,
+      "archivo": "res://assets/voces/cinematica/escena_00_07.mp3",
+      "personaje": "Maestro del sur",
+      "voz": "TruthTeller",
+      "velocidad": 80,
+      "texto": "Jamás. Una ficha que retrocede traiciona su propio avance."
+    },
+    {
+      "indice": 8,
+      "archivo": "res://assets/voces/cinematica/escena_00_08.mp3",
+      "personaje": "Narrador",
+      "voz": "vdc_6534_es_mx",
+      "velocidad": 90,
+      "texto": "La discusión creció hasta partir el Imperio, y cada pedazo se llevó su propia versión de las reglas. Así nacieron las tierras, y cada tierra guarda hoy sus leyes con orgullo."
+    },
+    {
+      "indice": 9,
+      "archivo": "res://assets/voces/cinematica/escena_00_09.mp3",
+      "personaje": "El último guardián",
+      "voz": "vdc_2561_es_mx",
+      "velocidad": 80,
+      "texto": "Mientras yo viva, las reglas no morirán. Las guardaré yo, aunque el Imperio ya no exista."
+    },
+    {
+      "indice": 10,
+      "archivo": "res://assets/voces/cinematica/escena_00_10.mp3",
+      "personaje": "Narrador",
+      "voz": "vdc_6534_es_mx",
+      "velocidad": 90,
+      "texto": "El guardián murió protegiendo las reglas. Pero el pergamino quedó guardado entre sus cosas... esperando a su nieto."
+    },
+    {
+      "indice": 11,
+      "archivo": "res://assets/voces/cinematica/escena_00_11.mp3",
+      "personaje": "Narrador",
+      "voz": "vdc_6534_es_mx",
+      "velocidad": 90,
+      "texto": "Muchos años después, en una aldea de España, un joven caballero duerme sin saber que la caja de su abuelo lo espera."
+    }
+  ],
+  "escena_01": [
+    {
+      "indice": 1,
+      "archivo": "res://assets/voces/cinematica/escena_01_01.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "Las cosas del abuelo. Dijo que algún día las entendería."
+    },
+    {
+      "indice": 2,
+      "archivo": "res://assets/voces/cinematica/escena_01_02.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "Un pergamino... ¿y una carta?"
+    },
+    {
+      "indice": 3,
+      "archivo": "res://assets/voces/cinematica/escena_01_03.mp3",
+      "personaje": "Carta del abuelo",
+      "voz": "vdc_2561_es_mx",
+      "velocidad": 80,
+      "texto": "Las reglas se rompieron. Alguien tiene que volver a unirlas. Empieza por España. Y cuando llegues a la capital, recuerda: el tablero grande no perdona."
+    },
+    {
+      "indice": 4,
+      "archivo": "res://assets/voces/cinematica/escena_01_04.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "Abuelo... vos erais el último guardián. Y moristeis protegiendo las reglas."
+    },
+    {
+      "indice": 5,
+      "archivo": "res://assets/voces/cinematica/escena_01_05.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "Entonces empiezo por España. Voy a juntar las reglas... y a unificar el reino."
+    }
+  ],
+  "escena_02": [
+    {
+      "indice": 1,
+      "archivo": "res://assets/voces/cinematica/escena_02_01.mp3",
+      "personaje": "Lucía, la pastora",
+      "voz": "vdc_2783_es_mx",
+      "velocidad": 90,
+      "texto": "El tablero te espera, caballero. Demuéstralo cuando juguemos."
+    },
+    {
+      "indice": 2,
+      "archivo": "res://assets/voces/cinematica/escena_02_02.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "Abuelo, el pergamino es real. Hoy, por primera vez, lo usaré en combate."
+    },
+    {
+      "indice": 3,
+      "archivo": "res://assets/voces/cinematica/escena_02_03.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "El Consejo de los Doce escribió este hechizo. Doce piezas, doce copias: lucharé como uno solo."
+    },
+    {
+      "indice": 4,
+      "archivo": "res://assets/voces/cinematica/escena_02_04.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "Doce contra doce. Por las reglas, y por mi abuelo."
+    }
+  ],
+  "escena_04": [
+    {
+      "indice": 1,
+      "archivo": "res://assets/voces/cinematica/escena_04_01.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "Cuatro medallas. Cuatro tierras. Y al fin, la capital."
+    },
+    {
+      "indice": 2,
+      "archivo": "res://assets/voces/cinematica/escena_04_02.mp3",
+      "personaje": "Árbitra Elena, de la FMJD",
+      "voz": "MAI_01_es_mx",
+      "velocidad": 90,
+      "texto": "Bienvenido a la capital, Sir Navi. La Arena Mundial os esperaba. Yo soy la Árbitra Elena, de la FMJD."
+    },
+    {
+      "indice": 3,
+      "archivo": "res://assets/voces/cinematica/escena_04_03.mp3",
+      "personaje": "Árbitra Elena, de la FMJD",
+      "voz": "MAI_01_es_mx",
+      "velocidad": 90,
+      "texto": "Aquí se juega con las reglas del mundo: tablero de diez por diez, veinte piezas por bando. Comer hacia atrás, volar con el rey y comer lo máximo posible."
+    },
+    {
+      "indice": 4,
+      "archivo": "res://assets/voces/cinematica/escena_04_04.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "El Gran Tablero... Diez por diez. Más grande que todo lo que he jugado en mi vida."
+    },
+    {
+      "indice": 5,
+      "archivo": "res://assets/voces/cinematica/escena_04_05.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "Vacío. Como el salón del Imperio antiguo: un tablero sin jugadores, esperando a alguien."
+    },
+    {
+      "indice": 6,
+      "archivo": "res://assets/voces/cinematica/escena_04_06.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "Abuelo, vuestra carta decía: el tablero grande no perdona. Pues aquí estoy. Ya no hay más tierras detrás de mí."
+    },
+    {
+      "indice": 7,
+      "archivo": "res://assets/voces/cinematica/escena_04_07.mp3",
+      "personaje": "Árbitra Elena, de la FMJD",
+      "voz": "MAI_01_es_mx",
+      "velocidad": 90,
+      "texto": "El Campeón os espera al otro lado del tablero. Pero antes sabed esto: aquí el pergamino no se enciende como en las tierras. Aquí el hechizo es mayor."
+    },
+    {
+      "indice": 8,
+      "archivo": "res://assets/voces/cinematica/escena_04_08.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "Por las cuatro tierras. Por las cuatro medallas. Por el Imperio que fue uno solo."
+    }
+  ],
+  "escena_05": [
+    {
+      "indice": 1,
+      "archivo": "res://assets/voces/cinematica/escena_05_01.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "Veinte piezas. Cuatro filas de cinco. El tablero grande no perdona, abuelo. Lo sé. Y aun así, aquí estoy."
+    },
+    {
+      "indice": 2,
+      "archivo": "res://assets/voces/cinematica/escena_05_02.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "Veinte. Somos veinte. Un ejército entero... y todos soy yo."
+    },
+    {
+      "indice": 3,
+      "archivo": "res://assets/voces/cinematica/escena_05_03.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "Por las cuatro medallas. Por las reglas rotas. Por mi abuelo, que murió guardándolas."
+    }
+  ],
+  "escena_06": [
+    {
+      "indice": 1,
+      "archivo": "res://assets/voces/cinematica/escena_06_01.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "Ya estoy aquí. Veinte contra veinte. Que empiece el examen."
+    },
+    {
+      "indice": 2,
+      "archivo": "res://assets/voces/cinematica/escena_06_02.mp3",
+      "personaje": "Sumo Sacerdote Solrac",
+      "voz": "vdc_NOID19_es_mx",
+      "velocidad": 80,
+      "texto": "Así que sois el retador. Cuatro medallas, un pergamino viejo y un camino muy largo."
+    },
+    {
+      "indice": 3,
+      "archivo": "res://assets/voces/cinematica/escena_06_03.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "Soy Sir Navi, nieto del último guardián del Imperio. Vengo a unir las reglas que se rompieron."
+    },
+    {
+      "indice": 4,
+      "archivo": "res://assets/voces/cinematica/escena_06_04.mp3",
+      "personaje": "Sumo Sacerdote Solrac",
+      "voz": "vdc_NOID19_es_mx",
+      "velocidad": 80,
+      "texto": "Todos los que llegan dicen lo mismo, caballero. Yo no os conozco, ni os odio: yo guardo el tablero. Y el tablero es el examen."
+    },
+    {
+      "indice": 5,
+      "archivo": "res://assets/voces/cinematica/escena_06_05.mp3",
+      "personaje": "Sumo Sacerdote Solrac",
+      "voz": "vdc_NOID19_es_mx",
+      "velocidad": 80,
+      "texto": "Vos buscáis unir las reglas. Yo las guardo hasta que alguien las gane. Lanzad vuestro hechizo, y yo lanzaré el mío. El mismo pergamino, el mismo tablero."
+    },
+    {
+      "indice": 6,
+      "archivo": "res://assets/voces/cinematica/escena_06_06.mp3",
+      "personaje": "Sumo Sacerdote Solrac",
+      "voz": "vdc_NOID19_es_mx",
+      "velocidad": 80,
+      "texto": "Veinte contra veinte. El tablero más grande, el hechizo más grande. Que hable el juego."
+    },
+    {
+      "indice": 7,
+      "archivo": "res://assets/voces/cinematica/escena_06_07.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "Que hable el juego. Por mi abuelo, y por todas las reglas."
+    }
+  ],
+  "escena_03": [
+    {
+      "indice": 1,
+      "archivo": "res://assets/voces/cinematica/escena_03_02_espana.mp3",
+      "personaje": "Don Alonso el Firme",
+      "voz": "magnus",
+      "velocidad": 80,
+      "texto": "Bien jugado, muchacho. No me ganasteis con un truco: me superasteis jugada a jugada. Eso no se olvida.",
+      "tierra": "espana"
+    },
+    {
+      "indice": 2,
+      "archivo": "res://assets/voces/cinematica/escena_03_03_espana.mp3",
+      "personaje": "Don Alonso el Firme",
+      "voz": "magnus",
+      "velocidad": 80,
+      "texto": "Esta medalla es la llave de Rusia. Allí las fichas muerden también hacia atrás. Que el puente os acompañe.",
+      "tierra": "espana"
+    },
+    {
+      "indice": 3,
+      "archivo": "res://assets/voces/cinematica/escena_03_01_espana.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "La acepto con honor. El puente me acompañará, y Rusia me espera."
+    },
+    {
+      "indice": 1,
+      "archivo": "res://assets/voces/cinematica/escena_03_02_rusia.mp3",
+      "personaje": "General Volkov",
+      "voz": "vincent",
+      "velocidad": 80,
+      "texto": "Calculé tres saltos por delante, joven. Vos calculasteis cuatro. No tengo nada que enseñaros aquí.",
+      "tierra": "rusia"
+    },
+    {
+      "indice": 2,
+      "archivo": "res://assets/voces/cinematica/escena_03_03_rusia.mp3",
+      "personaje": "General Volkov",
+      "voz": "vincent",
+      "velocidad": 80,
+      "texto": "Italia os espera. Allí los reyes no vuelan, y una ficha jamás toca a un rey. Recordad lo que aprendisteis: calculad hasta la última casilla.",
+      "tierra": "rusia"
+    },
+    {
+      "indice": 3,
+      "archivo": "res://assets/voces/cinematica/escena_03_01_rusia.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "La acepto. Calcularé hasta la última casilla, como manda esta tierra."
+    },
+    {
+      "indice": 1,
+      "archivo": "res://assets/voces/cinematica/escena_03_02_italia.mp3",
+      "personaje": "Contessa Vittoria",
+      "voz": "lady_macbeth",
+      "velocidad": 85,
+      "texto": "Mi muralla se abrió, retador, porque vos no dejasteis ninguna ficha sola. Eso es jugar con honor.",
+      "tierra": "italia"
+    },
+    {
+      "indice": 2,
+      "archivo": "res://assets/voces/cinematica/escena_03_03_italia.mp3",
+      "personaje": "Contessa Vittoria",
+      "voz": "lady_macbeth",
+      "velocidad": 85,
+      "texto": "Brasil os espera. Allí todo es sacrificio y carnaval, y los finales se deciden por un tiempo. Que la muralla os acompañe.",
+      "tierra": "italia"
+    },
+    {
+      "indice": 3,
+      "archivo": "res://assets/voces/cinematica/escena_03_01_italia.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "La acepto. Ninguna ficha sola: así se juega con honor."
+    },
+    {
+      "indice": 1,
+      "archivo": "res://assets/voces/cinematica/escena_03_02_brasil.mp3",
+      "personaje": "Mestre Antônio",
+      "voz": "briggs",
+      "velocidad": 85,
+      "texto": "Me ganasteis antes del final. Así se juega contra mí, y lo hicisteis.",
+      "tierra": "brasil"
+    },
+    {
+      "indice": 2,
+      "archivo": "res://assets/voces/cinematica/escena_03_03_brasil.mp3",
+      "personaje": "Mestre Antônio",
+      "voz": "briggs",
+      "velocidad": 85,
+      "texto": "Con las cuatro medallas, la Arena Mundial os abre sus puertas. El Gran Tablero, diez por diez, veinte contra veinte. Id y sed campeón.",
+      "tierra": "brasil"
+    },
+    {
+      "indice": 3,
+      "archivo": "res://assets/voces/cinematica/escena_03_01_brasil.mp3",
+      "personaje": "Sir Navi",
+      "voz": "vdc_13210_es_mx",
+      "velocidad": 85,
+      "texto": "La acepto. Cuatro medallas... y ahora, el Gran Tablero."
+    }
+  ]
+}

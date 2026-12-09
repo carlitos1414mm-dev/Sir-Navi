@@ -25,6 +25,10 @@ const POS_NAVI := Vector2(368, 368)
 const POS_SOLRAC := Vector2(400, 80)
 
 
+func _id_escena() -> String:
+	return "escena_06"
+
+
 func _guion() -> Array:
 	return [
 		{"tipo": "ESCENA", "escena": "arena", "duracion": 0.6},

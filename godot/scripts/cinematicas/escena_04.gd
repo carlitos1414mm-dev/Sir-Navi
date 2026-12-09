@@ -15,6 +15,10 @@ const CENTRO_TABLERO := Vector2(384, 224)
 const CENTRO_PUERTAS := Vector2(384, 256)
 
 
+func _id_escena() -> String:
+	return "escena_04"
+
+
 func _guion() -> Array:
 	return [
 		{"tipo": "ESCENA", "escena": "puertas", "duracion": 0.6},

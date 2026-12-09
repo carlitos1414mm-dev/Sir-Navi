@@ -7,7 +7,8 @@ config_version=5
 [application]
 
 config/name="Sir Navi"
-config/description="RPG 2D estilo Pokémon donde el combate son damas por variantes: España, Rusia, Italia, Brasil e Internacional."
+config/version="Beta 1"
+config/description="RPG 2D estilo Pokémon donde el combate son damas por variantes: España, Rusia, Italia, Brasil e Internacional. © 2026 Carlos Macías — Todos los derechos reservados"
 run/main_scene="res://escenas/menu_principal.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 config/icon="res://icon.png"

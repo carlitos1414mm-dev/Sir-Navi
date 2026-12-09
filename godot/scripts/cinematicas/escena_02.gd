@@ -21,6 +21,10 @@ const POS_NAVI := Vector2(336, 304)
 const POS_LUCIA := Vector2(304, 80)
 
 
+func _id_escena() -> String:
+	return "escena_02"
+
+
 func _guion() -> Array:
 	return [
 		{"tipo": "ESCENA", "escena": "plaza", "duracion": 0.6},
