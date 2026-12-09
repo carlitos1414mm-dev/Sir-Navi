@@ -146,7 +146,7 @@ static func entrenadores_vencidos_en(datos: Dictionary, id_region: String) -> in
 
 # Marca al jefe vencido (medalla + siguiente region) y PERSISTE el
 # cambio en Guardado. Devuelve el progreso nuevo en forma de mapa.
-static func marcar_jefe_vencido(progreso: Dictionary, id_jefe: String) -> Dictionary:
+static func marcar_jefe_vencido(_progreso: Dictionary, id_jefe: String) -> Dictionary:
 	for id_region in REGIONES:
 		if String(REGIONES[id_region]["jefe"]["id"]) == id_jefe:
 			var datos: Dictionary = Guardado.cargar()
@@ -156,7 +156,7 @@ static func marcar_jefe_vencido(progreso: Dictionary, id_jefe: String) -> Dictio
 	return cargar_progreso()
 
 
-static func marcar_entrenador_vencido(progreso: Dictionary, id_entrenador: String) -> Dictionary:
+static func marcar_entrenador_vencido(_progreso: Dictionary, id_entrenador: String) -> Dictionary:
 	for id_region in REGIONES:
 		for npc in REGIONES[id_region]["npcs"]:
 			if String(npc["id"]) == id_entrenador and String(npc["rol"]) == "entrenador":
@@ -423,7 +423,7 @@ const REGIONES := {
 				"leccion": "El paseo del ganso.",
 				"posicion": Vector2i(8, 22), "tinte": Color(0.85, 0.85, 0.95), "escala": 1.0},
 			{"id": "grigori", "nombre": "Grigori, el cosaco", "rol": "entrenador",
-				"leccion": "El Slip Shot y la coronación en cadena.",
+				"leccion": "El Tiro de Desvío y la coronación en cadena.",
 				"posicion": Vector2i(30, 22), "tinte": Color(0.8, 1.0, 0.8), "escala": 1.0},
 			{"id": "general_volkov", "nombre": "General Volkov", "rol": "jefe",
 				"leccion": "El Llamador de Tiros. Cada pieza que ofrece es una pregunta con la respuesta ya calculada.",
@@ -561,7 +561,7 @@ const REGIONES := {
 				"leccion": "La horca.",
 				"posicion": Vector2i(8, 22), "tinte": Color(0.85, 0.85, 0.95), "escala": 1.0},
 			{"id": "centinela", "nombre": "El centinela de la muralla", "rol": "entrenador",
-				"leccion": "El pin y la prioridad de reyes.",
+				"leccion": "La asfixia y la prioridad de reyes.",
 				"posicion": Vector2i(30, 22), "tinte": Color(0.8, 1.0, 0.8), "escala": 1.0},
 			{"id": "contessa_vittoria", "nombre": "Contessa Vittoria", "rol": "jefe",
 				"leccion": "La Muralla. Casi imposible de atravesar.",
@@ -695,7 +695,7 @@ const REGIONES := {
 				"leccion": "El cambio correcto.",
 				"posicion": Vector2i(8, 22), "tinte": Color(0.85, 0.85, 0.95), "escala": 1.0},
 			{"id": "ze_capoeira", "nombre": "Zé Capoeira", "rol": "entrenador",
-				"leccion": "El In-and-Out Pitch y el sacrificio para coronar.",
+				"leccion": "El Golpe de Ida y Vuelta y el sacrificio para coronar.",
 				"posicion": Vector2i(30, 22), "tinte": Color(0.8, 1.0, 0.8), "escala": 1.0},
 			{"id": "mestre_antonio", "nombre": "Mestre Antônio", "rol": "jefe",
 				"leccion": "El Rey de los Finales. Él nunca pierde un final.",
@@ -817,7 +817,7 @@ const REGIONES := {
 		],
 		"npcs": [
 
-			{"id": "arbitra_elena", "nombre": "Árbitra Elena", "rol": "npc",
+			{"id": "arbitra_elena", "nombre": "Árbitra Mayor", "rol": "npc",
 				"leccion": "Tablero de 10×10, veinte piezas, y la misma ley de siempre: comer hacia atrás, volar con el rey y comer lo máximo posible.",
 				"posicion": Vector2i(17, 13), "tinte": Color.WHITE, "escala": 1.0},
 			{"id": "estratega_holandes", "nombre": "El estratega holandés", "rol": "entrenador",

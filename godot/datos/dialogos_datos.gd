@@ -42,7 +42,7 @@ static func intro_historia() -> Dictionary:
 		"paginas": [
 			"Entre las cosas de mi abuelo encontré un pergamino sellado con doce runas. Al tocarlo, un círculo mágico se encendió bajo mis pies.",
 			"Con el pergamino venía una carta corta: «Las reglas se rompieron. Alguien tiene que volver a unirlas. Empieza por España. Y cuando llegues a la capital, recuerda: el tablero grande no perdona».",
-			"Mi abuelo fue el último guardián de las reglas del Imperio del Tablero, y murió protegiéndolas. Yo no soy un príncipe ni un elegido. Soy un jugador de pueblo. Pero este pergamino es mío por derecho de sangre: por mi honor, yo reuniré las reglas que yacen dispersas por las tierras y unificaré el reino.",
+			"Mi abuelo fue el último guardián de las reglas del Imperio del Tablero, y murió protegiéndolas. Yo no soy un príncipe ni un elegido. Soy un jugador de pueblo. Pero este pergamino es mío por derecho de sangre: por mi honor, reuniré las reglas dispersas y unificaré el Imperio.",
 		],
 	}
 
@@ -61,7 +61,7 @@ static func intro_historia_resumen() -> Dictionary:
 		"retrato": RETRATO_NAVI,
 		"paginas": [
 			"Entre las cosas de mi abuelo encontré un pergamino sellado con doce runas. Al tocarlo, un círculo mágico se encendió bajo mis pies.",
-			"Con el pergamino venía una carta: «Las reglas se rompieron. Alguien tiene que volver a unirlas. Empieza por España. Y cuando llegues a la capital, recuerda: el tablero grande no perdona». Mi abuelo fue el último guardián de las reglas, y murió protegiéndolas. Por mi honor, yo reuniré las reglas que yacen dispersas por las tierras y unificaré el reino.",
+			"Con el pergamino venía una carta: «Las reglas se rompieron. Alguien tiene que volver a unirlas. Empieza por España. Y cuando llegues a la capital, recuerda: el tablero grande no perdona». Mi abuelo fue el último guardián y murió protegiéndolas. Por mi honor, reuniré las reglas y unificaré el Imperio.",
 		],
 	}
 
@@ -90,16 +90,16 @@ static func ceremonia_resumen(id_region: String) -> Dictionary:
 # Respaldo de la llegada a la capital (v0.2.3, plan §5.5.3): 1 pagina
 # con las reglas del mundo condensadas (pags. 2-3 canonicas). Solo
 # para "internacional" y solo cuando la cinematica 04 ya se vio
-# (si se salto, el dialogo completo de Elena es el respaldo).
+# (si se salto, el dialogo completo de la Arbitra Mayor es el respaldo).
 # ------------------------------------------------------------------
 static func npc_inicial_resumen(id_region: String) -> Dictionary:
 	if id_region != "internacional":
 		return {"nombre": "", "retrato": "", "paginas": []}
 	return {
-		"nombre": "Árbitra Elena, de la FMJD",
+		"nombre": "Árbitra Mayor del Gran Tablero",
 		"retrato": "",
 		"paginas": [
-			"Las reglas del mundo: tablero de diez por diez, veinte piezas por bando. Las fichas comen hacia atrás, los reyes vuelan y hay que comer lo máximo posible. Y aquí el hechizo es mayor: el pergamino multiplica por veinte.",
+			"Aquí rigen las reglas del mundo: tablero de diez por diez, veinte piezas por bando. Las fichas capturan hacia atrás, los reyes vuelan y hay que capturar lo máximo posible. Y el pergamino se adapta a este tablero: aquí el hechizo multiplica por veinte.",
 		],
 	}
 
@@ -168,12 +168,12 @@ static func npc_inicial(id_region: String) -> Dictionary:
 			}
 		"internacional":
 			return {
-				"nombre": "Árbitra Elena, de la FMJD",
+				"nombre": "Árbitra Mayor del Gran Tablero",
 				"retrato": "",
 				"paginas": [
-					"Alto ahí, retador. Soy la Árbitra Elena, de la FMJD. Has llegado a la Arena Mundial, la tierra final, la de todos los países a la vez. Sin las cuatro medallas no habrías pasado de esta puerta.",
-					"Las reglas del mundo: tablero de diez por diez, veinte piezas por bando, fichas que comen hacia atrás, reyes voladores y captura mayoritaria. La misma ley de siempre, en un tablero más grande.",
-					"Y una cosa más: aquí el pergamino arde de otra manera. En el Gran Tablero el hechizo no multiplica por doce. Multiplica por veinte. Veinte copias. Veinte contra veinte. El tablero grande no perdona.",
+					"Alto ahí, retador. Soy la Árbitra Mayor del Gran Tablero. Habéis llegado a la Arena Mundial, la tierra final, la de todos los pueblos a la vez. Sin las cuatro medallas no habríais pasado de esta puerta.",
+					"Aquí rigen las reglas del mundo: tablero de diez por diez, veinte piezas por bando, fichas que comen hacia atrás, reyes voladores y captura mayoritaria. La misma ley de siempre, en un tablero más grande.",
+					"Y recordad esto: el pergamino se adapta al tamaño del tablero. En el Gran Tablero el hechizo no multiplica por doce, sino por veinte. Veinte copias. Veinte contra veinte. El tablero grande no perdona.",
 				],
 			}
 	return {"nombre": "", "retrato": "", "paginas": []}
@@ -278,29 +278,29 @@ static func entrenadores(id_region: String) -> Array:
 				{
 					"id": "sasha", "nombre": "Sasha, el pastor de renos",
 					"movimiento": "goose_walk",
-					"leccion": "El Goose Walk (el paseo del ganso)",
+					"leccion": "El Paseo del Ganso",
 					"previas": [
-						"Soy Sasha, pastor de renos. Los gansos vuelan en fila, uno tras otro, sin salirse del camino. Te enseño el Goose Walk.",
+						"Soy Sasha, pastor de renos. Los gansos vuelan en fila, uno tras otro, sin salirse del camino. Te enseño el Paseo del Ganso.",
 						"Es una secuencia larga de sacrificios alternos por diagonales paralelas que arrastra al rey enemigo por todo el tablero. Como cada salto es obligatorio, el defensor no tiene ninguna ramificación: solo puede seguir el camino que le marcas.",
 						"Lección: una cadena de sacrificios forzados es más fuerte que una pieza de más.",
 					],
 					"victoria": [
-						"Me llevaste de la mano por todo el tablero, salto a salto, sin dejarme elegir nada. El paseo del ganso no se para una vez empieza.",
-						"¡Lo has aprendido! Movimiento aprendido: el Goose Walk. Una cadena forzada vale más que una pieza.",
+						"Me llevaste de la mano por todo el tablero, salto a salto, sin dejarme elegir nada. El Paseo del Ganso no se para una vez empieza.",
+						"¡Lo has aprendido! Movimiento aprendido: el Paseo del Ganso. Una cadena forzada vale más que una pieza.",
 					],
 				},
 				{
 					"id": "grigori", "nombre": "Grigori, el cosaco",
 					"movimiento": "slip_shot",
-					"leccion": "El Slip Shot y la coronación en cadena",
+					"leccion": "El Tiro de Desvío y la coronación en cadena",
 					"previas": [
-						"Grigori, el cosaco. Yo no cazo de frente: desvío. Te enseño el Slip Shot y la coronación en cadena.",
-						"El Slip Shot sacrifica una ficha del flanco para desviar al guardia enemigo y que tu corredor se cuele hasta la fila de coronación.",
+						"Grigori, el cosaco. Yo no cazo de frente: desvío. Te enseño el Tiro de Desvío y la coronación en cadena.",
+						"Sacrificas una ficha del flanco para desviar al guardia enemigo y que tu corredor se cuele hasta la fila de coronación.",
 						"Y en Rusia se combina con la regla estrella de esta tierra: la ficha corona en mitad del salto y sigue capturando como rey en la misma jugada. Lección: en Rusia, coronar primero no es una ventaja, es una avalancha.",
 					],
 					"victoria": [
 						"Tu corredor coronó en mitad del vuelo y barrió el tablero como rey sin detenerse. Eso es una avalancha, y la provocaste tú.",
-						"¡Lo has aprendido! Movimiento aprendido: el Slip Shot y la coronación en cadena.",
+						"¡Lo has aprendido! Movimiento aprendido: el Tiro de Desvío y la coronación en cadena.",
 					],
 				},
 			]
@@ -337,10 +337,10 @@ static func entrenadores(id_region: String) -> Array:
 				{
 					"id": "lorenzo", "nombre": "Lorenzo, el gladiador",
 					"movimiento": "horca",
-					"leccion": "La horca (Breeches)",
+					"leccion": "La horca",
 					"previas": [
 						"Lorenzo, el gladiador. En la arena, un golpe bien colocado vale por dos. Te enseño la horca, la táctica de rey más temida.",
-						"El rey se cuela en diagonal entre dos fichas enemigas de la misma fila con un hueco de una casilla, y una de las dos cae seguro en la jugada siguiente. Es la horca de la torre en ajedrez.",
+						"El rey se cuela en diagonal entre dos fichas enemigas de la misma fila con un hueco de una casilla, y una de las dos cae seguro en la jugada siguiente.",
 						"Con reyes cortos, la horca es el arma reina de Italia: el rey no vuela, pero donde se coloca, mata. Lección: un rey bien colocado ataca dos piezas a la vez, y el rival solo puede salvar una.",
 					],
 					"victoria": [
@@ -351,15 +351,15 @@ static func entrenadores(id_region: String) -> Array:
 				{
 					"id": "centinela", "nombre": "El centinela de la muralla",
 					"movimiento": "pin",
-					"leccion": "El pin (asfixia) y la prioridad de reyes",
+					"leccion": "La asfixia y la prioridad de reyes",
 					"previas": [
-						"Yo guardo esta muralla. Nadie pasa sin aprender el pin. Te enseño la asfixia y la prioridad de reyes.",
+						"Yo guardo esta muralla. Nadie pasa sin aprender la asfixia.",
 						"Atrapar piezas enemigas contra el borde del tablero o contra sus propias piezas hasta que no puedan moverse: se gana en el acto cuando el rival no tiene jugada legal.",
 						"En Italia se combina con la regla de prioridad: obligas al rey enemigo a capturar, porque debe hacerlo antes que las fichas, y lo metes en la esquina simple, donde es fácil de encerrar. Lección: la victoria no siempre es comerlo todo; a veces es no dejarle moverse.",
 					],
 					"victoria": [
 						"Me encerraste contra el borde y mi rey tuvo que capturar hacia tu trampa. Sin jugada legal, sin partida.",
-						"¡Lo has aprendido! Movimiento aprendido: el pin. A veces ganar es no dejarle moverse.",
+						"¡Lo has aprendido! Movimiento aprendido: la asfixia. A veces ganar es no dejarle moverse.",
 					],
 				},
 			]
@@ -382,11 +382,11 @@ static func entrenadores(id_region: String) -> Array:
 				{
 					"id": "pedro", "nombre": "Pedro, el pescador",
 					"movimiento": "primera_posicion",
-					"leccion": "La Primera Posición (versión brasileña)",
+					"leccion": "La Primera Posición",
 					"previas": [
 						"Pedro, el pescador. Yo pesco finales, no peces. Te enseño la Primera Posición, el final clásico que todo jugador serio debe conocer.",
 						"Dos reyes contra un rey y una ficha encerrada en un lado. Con la oposición a favor, el atacante gana persiguiendo al rey, forzando la ficha hacia adelante y cortándole la salida. Sin la oposición, es tablas.",
-						"Ojo: la versión clásica está calculada para reyes cortos, y aquí los reyes vuelan y las fichas capturan hacia atrás. Yo te enseño la versión brasileña, no la inglesa. Lección: los finales no se improvisan, se conocen.",
+						"Ojo: aquí los reyes vuelan y las fichas capturan hacia atrás, así que te enseño la versión brasileña. Lección: los finales no se improvisan, se conocen.",
 					],
 					"victoria": [
 						"Perseguiste a mi rey, forzaste mi ficha hacia adelante y me cortaste la salida. La Primera Posición, jugada como es debido.",
@@ -396,7 +396,7 @@ static func entrenadores(id_region: String) -> Array:
 				{
 					"id": "camila", "nombre": "Camila, la bailarina",
 					"movimiento": "cambio_correcto",
-					"leccion": "El cambio correcto (trading down)",
+					"leccion": "El cambio correcto",
 					"previas": [
 						"Camila, la bailarina. Bailar es saber cuándo dar un paso y cuándo no. Te enseño el cambio correcto.",
 						"El bando que va por delante debe simplificar con cambios parejos, pero solo si el último cambio deja un final ganado. Hay que contar el final al que lleva cada cambio antes de comer.",
@@ -410,15 +410,15 @@ static func entrenadores(id_region: String) -> Array:
 				{
 					"id": "ze", "nombre": "Zé Capoeira",
 					"movimiento": "in_and_out",
-					"leccion": "El In-and-Out Pitch y el sacrificio para coronar",
+					"leccion": "El Golpe de Ida y Vuelta y el sacrificio para coronar",
 					"previas": [
-						"¡Zé Capoeira! En la capoeira se entra y se sale, y en el tablero también. Te enseño el In-and-Out Pitch.",
-						"Sacrificas una ficha dentro de la diagonal enemiga, obligando a una ficha rival a saltar a una casilla avanzada, y luego se vuelve a saltar hacia el territorio vaciado en una cascada de multi-saltos.",
+						"¡Zé Capoeira! En la capoeira se entra y se sale, y en el tablero también. Te enseño el Golpe de Ida y Vuelta.",
+						"Sacrificas una ficha dentro de la diagonal enemiga, obligando a una ficha rival a saltar a una casilla avanzada, y luego vuelves a saltar hacia el territorio vaciado en una cascada de saltos múltiples.",
 						"Es el arte del sacrificio para coronar primero: dar una ficha para ganar el primer rey, que luego caza a las fichas enemigas. Lección: una ficha dada a tiempo vale un rey.",
 					],
 					"victoria": [
 						"Tu sacrificio abrió la diagonal y tu primer rey cazó todo lo que quedaba. Una ficha dada a tiempo, un rey ganado.",
-						"¡Lo has aprendido! Movimiento aprendido: el In-and-Out Pitch. Una ficha dada a tiempo vale un rey.",
+						"¡Lo has aprendido! Movimiento aprendido: el Golpe de Ida y Vuelta. Una ficha dada a tiempo vale un rey.",
 					],
 				},
 			]
@@ -427,14 +427,14 @@ static func entrenadores(id_region: String) -> Array:
 				{
 					"id": "estratega", "nombre": "El estratega holandés",
 					"movimiento": "outposts",
-					"leccion": "Los puestos avanzados (outposts) y la gran diagonal",
+					"leccion": "Los puestos avanzados y la gran diagonal",
 					"previas": [
 						"Soy el estratega holandés. En el tablero grande, el que manda en la diagonal larga manda en la partida. Te enseño los puestos avanzados.",
-						"La diagonal larga es la gran carretera del tablero: un rey ahí es difícil de desalojar. Y una ficha avanzada y apoyada, un outpost, controla el juego desde dentro del territorio enemigo.",
+						"La diagonal larga es la gran carretera del tablero: un rey ahí es difícil de desalojar. Y una ficha avanzada y apoyada, un puesto avanzado, controla el juego desde dentro del territorio enemigo.",
 						"Lección: en el tablero grande, el que manda en la diagonal larga manda en la partida.",
 					],
 					"victoria": [
-						"Tu outpost se plantó en mi territorio y no lo pude echar. La gran carretera era tuya.",
+						"Tu puesto avanzado se plantó en mi territorio y no lo pude echar. La gran carretera era tuya.",
 						"¡Lo has aprendido! Movimiento aprendido: los puestos avanzados. Manda en la diagonal larga.",
 					],
 				},
@@ -458,8 +458,8 @@ static func entrenadores(id_region: String) -> Array:
 					"leccion": "Jugar con sorteo de apertura",
 					"previas": [
 						"Soy el veterano del sorteo. He jugado cien torneos y nunca he repetido una apertura. Te enseño a jugar con sorteo.",
-						"En los torneos serios no se elige la apertura: las tres primeras jugadas se sortean de una baraja de 144 sorteos, y el mismo sorteo se juega dos veces con los colores cambiados.",
-						"El veterano enseña a no depender de líneas memorizadas: a leer la posición que te toca, sea cual sea. Lección: el que solo sabe una apertura, no sabe jugar.",
+						"En los torneos serios no se elige la apertura: las tres primeras jugadas se sortean de una baraja de ciento cuarenta y cuatro sorteos, y el mismo sorteo se juega dos veces con los colores cambiados.",
+						"Hay que saber leer la posición que te toca, sea cual sea, sin depender de líneas memorizadas. Lección: el que solo sabe una apertura, no sabe jugar.",
 					],
 					"victoria": [
 						"No memorizaste nada y leíste la posición tal como vino. Eso es jugar de verdad.",
@@ -499,17 +499,17 @@ static func jefes() -> Dictionary:
 		"espana": {
 			"nombre": "Don Alonso el Firme",
 			"titulo": "El maestro posicional",
-			"estilo": "Old Faithful",
+			"estilo": "Clásica Fiel",
 			"medalla": "olivar",
 			"medalla_nombre": "Medalla del Olivar",
 			"presentacion": [
-				"Don Alonso el Firme. Maestro posicional. Su apertura, la Old Faithful, es la mejor primera jugada que existe, y su puente no se ha roto en cuarenta años.",
+				"Don Alonso el Firme. Maestro posicional. Su apertura, la Clásica Fiel, es la mejor primera jugada que existe, y su puente no se ha roto en cuarenta años.",
 				"Nunca regala nada. No sacrifica sin una victoria forzada calculada. Acumula ventajitas de posición durante cuarenta jugadas y convierte los finales sin fallar. No se le gana con un truco: hay que superarlo posicionalmente, jugada a jugada.",
 				"Sentaos, muchacho. El tablero os espera, y yo también.",
 			],
 			"ceremonia": [
 				"Don Alonso se levanta despacio y os mira como se mira a un igual. «Bien jugado. No me ganasteis con un truco. Me superasteis jugada a jugada. Eso no se olvida».",
-				"Os entrega la Medalla del Olivar: una rama de olivo de oro sobre fondo de plaza. «Esta medalla es la llave de Rusia. Allí las fichas muerden también hacia atrás. Que el puente os acompañe».",
+				"Os entrega la Medalla del Olivar: una rama de olivo de oro sobre fondo de plaza. «Esta medalla es la llave de Rusia. Allí las fichas capturan también hacia atrás. Que el puente os acompañe».",
 				"¡Medalla obtenida: Medalla del Olivar! Se desbloquea Rusia — La Aldea Nevada.",
 			],
 		},
@@ -525,8 +525,8 @@ static func jefes() -> Dictionary:
 				"Si aceptáis un sacrificio envenenado, la combinación ya estaba calculada tres saltos antes. ¿Seguro que queréis jugar, joven?",
 			],
 			"ceremonia": [
-				"El General se queda mirando el tablero un buen rato. «Calculé tres saltos por delante. Vos calculasteis cuatro. No tengo nada que enseñaros aquí».",
-				"Os entrega la Medalla del Lobo Blanco: un lobo blanco sobre nieve azul. «Italia os espera. Allí los reyes no vuelan, y una ficha jamás toca a un rey. Recordad lo que aprendisteis: calculad hasta la última casilla».",
+				"El General se queda mirando el tablero un buen rato. «Calculé tres saltos por delante. Vos calculasteis cuatro. Nada más tengo que enseñaros aquí».",
+				"Os entrega la Medalla del Lobo Blanco: un lobo blanco sobre nieve azul. «Italia os aguarda. Allí los reyes no vuelan, y ninguna ficha puede capturar a un rey. Recordad lo que aprendisteis: calculad hasta la última casilla».",
 				"¡Medalla obtenida: Medalla del Lobo Blanco! Se desbloquea Italia — La Ciudad de las Columnas.",
 			],
 		},
@@ -539,11 +539,11 @@ static func jefes() -> Dictionary:
 			"presentacion": [
 				"Contessa Vittoria. La Muralla. Su formación dique es casi imposible de atravesar: cada ataque choca contra una ficha protegida.",
 				"Cada ficha avanzada y sola es castigada. Gana estrangulando la movilidad del rival hasta que no le queda aire, y corona primero por el ala que dejaste fina.",
-				"No busca el tiro espectacular: busca que no podáis jugar. Adelante, retador. Intentad pasar.",
+				"No busco el tiro espectacular: busco que no podáis jugar. Adelante, retador. Intentad pasar.",
 			],
 			"ceremonia": [
-				"La Contessa inclina la cabeza, con respeto. «Mi muralla se abrió porque vos no dejasteis ninguna ficha sola. Eso es jugar con honor».",
-				"Os entrega la Medalla de la Columna: una columna de mármol con corona de laurel. «Brasil os espera. Allí todo es sacrificio y carnaval, y los finales se deciden por un tiempo. Que la muralla os acompañe».",
+				"La Contessa inclina la cabeza, con respeto. «Mi muralla cedió, retador, porque vos no dejasteis ninguna ficha aislada. Eso es jugar con honor».",
+				"Os entrega la Medalla de la Columna: una columna de mármol con corona de laurel. «Brasil os espera. Allí el juego es vertiginoso, con sacrificios y finales donde el tempo decide. Que la muralla os acompañe».",
 				"¡Medalla obtenida: Medalla de la Columna! Se desbloquea Brasil — La Selva y el Café.",
 			],
 		},
@@ -555,13 +555,13 @@ static func jefes() -> Dictionary:
 			"medalla_nombre": "Medalla del Café de Oro",
 			"presentacion": [
 				"Mestre Antônio. El Rey de los Finales. Cambia a propósito hacia finales que un humano juzga mal, y una vez que quedan pocas piezas, no se le puede superar.",
-				"Os aviso, retador: él nunca pierde un final. Hay que ganarle antes de llegar ahí… o empatarle. Es el jefe que más injusto parece.",
+				"Os aviso, retador: él nunca pierde un final. Hay que ganarle antes de llegar ahí… o empatarle.",
 				"Pero vos ya sabéis contar finales. Sentaos. El café está caliente, y el tablero también.",
 			],
 			"ceremonia": [
-				"Mestre Antônio ríe y os sirve un café. «Me ganasteis antes del final. Así se juega contra mí, y lo hicisteis».",
+				"Mestre Antônio ríe y os sirve un café. «Me superasteis antes del final. Así se juega contra mí, y lo hicisteis».",
 				"Os entrega la Medalla del Café de Oro: un grano de café dorado. «Con las cuatro medallas, la Arena Mundial os abre sus puertas. El Gran Tablero, diez por diez, veinte contra veinte. Id y sed campeón».",
-				"¡Medalla obtenida: Medalla del Café de Oro! Se desbloquea el torneo final: Internacional — La Arena Mundial.",
+				"¡Medalla obtenida: Medalla del Café de Oro! Se desbloquea el torneo final: La Arena Mundial.",
 			],
 		},
 		"internacional": {
@@ -577,8 +577,8 @@ static func jefes() -> Dictionary:
 			],
 			"ceremonia": [
 				"El Sumo Sacerdote se levanta y el estadio entero guarda silencio. «Nadie me había ganado en frío, sin líneas memorizadas. Lo hicisteis vos».",
-				"Os entrega la Medalla de la Corona Mundial: la corona dorada del campeón de la FMJD. «Quien gana el torneo final decide las reglas. Las reglas se rompieron, Sir Navi. Ahora son vuestras. Unidlas».",
-				"¡Medalla obtenida: Medalla de la Corona Mundial! ¡Sois el Campeón del Mundo! El reino vuelve a ser uno.",
+				"Os entrega la Medalla de la Corona Mundial: la corona dorada del campeón del mundo. «Quien gana el torneo final decide las reglas. Las reglas se rompieron, Sir Navi. Ahora son vuestras. Unidlas».",
+				"¡Medalla obtenida: Medalla de la Corona Mundial! ¡Sois el Campeón del Mundo! El Imperio vuelve a ser uno.",
 			],
 		},
 	}
@@ -652,15 +652,15 @@ static func nombres_movimientos() -> Dictionary:
 		"tiro_2x1": "El tiro 2×1",
 		"tiro_3x2": "El tiro 3×2",
 		"centro_tempo": "El centro y el tempo",
-		"goose_walk": "El Goose Walk (paseo del ganso)",
-		"slip_shot": "El Slip Shot y la coronación en cadena",
-		"horca": "La horca (Breeches)",
-		"pin": "El pin (asfixia)",
+		"goose_walk": "El Paseo del Ganso",
+		"slip_shot": "El Tiro de Desvío y la coronación en cadena",
+		"horca": "La horca",
+		"pin": "La asfixia",
 		"oposicion_tempo": "La oposición y el tempo",
 		"primera_posicion": "La Primera Posición",
 		"cambio_correcto": "El cambio correcto",
-		"in_and_out": "El In-and-Out Pitch",
-		"outposts": "Los puestos avanzados (outposts)",
+		"in_and_out": "El Golpe de Ida y Vuelta",
+		"outposts": "Los puestos avanzados",
 		"formaciones_bloqueadas": "Las formaciones bloqueadas",
 		"sorteo": "Jugar con sorteo de apertura",
 		"finales_10x10": "Los finales 10×10",

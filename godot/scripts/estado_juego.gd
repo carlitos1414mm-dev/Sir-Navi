@@ -40,7 +40,7 @@ static var prologo_saltado := false
 static var carta_vista := false
 static var hechizo_x12_visto := false
 static var capital_vista := false
-# La 04 se salto (no se vio entera): Elena da el dialogo completo
+# La 04 se salto (no se vio entera): la Arbitra Mayor da el dialogo completo
 # como respaldo en vez del resumen (plan §5.3, escena 04).
 static var capital_saltada := false
 static var gran_hechizo_visto := false

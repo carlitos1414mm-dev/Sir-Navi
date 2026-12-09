@@ -1,5 +1,5 @@
 # escena_00.gd
-# Cinematica 0 — "Prologo: El reino antiguo" (28 pasos, ver
+# Cinematica 0 — "Prologo: El linaje y el Imperio" (28 pasos, ver
 # ../cinematicas/escena-00-prologo-el-reino-antiguo.md).
 # Extiende base_cinematica.gd (mismo contrato que la escena 01).
 # El guion paso 28 decia "→ Escena 1": sustituido por decision de
@@ -38,18 +38,18 @@ func _guion() -> Array:
 		{"tipo": "CAMARA", "zoom": 1.7, "centro": CENTRO_SALON, "duracion": 2.0},
 		{"tipo": "MUSICA", "accion": "subir"},
 		{"tipo": "DIALOGO", "nombre": "Narrador", "retrato": "",
-			"texto": "Hace mucho tiempo, el mundo era un solo imperio: el Imperio del Tablero."},
+			"texto": "Hace mucho tiempo, el mundo era un solo Imperio: el Imperio del Tablero."},
 		{"tipo": "PERSONAJE", "accion": "entrar_maestros", "duracion": 0.5},
 		{"tipo": "DIALOGO", "nombre": "Narrador", "retrato": "",
-			"texto": "No era un imperio de ejércitos, sino de jugadores. Ninguna disputa se resolvía con la guerra: ni una frontera, ni una deuda, ni un trono."},
+			"texto": "No era un imperio de ejércitos, sino de jugadores. Ninguna disputa se resolvía con guerras: ni una frontera, ni una deuda, ni un trono."},
 		{"tipo": "DIALOGO", "nombre": "Maestro del Consejo", "retrato": "",
 			"texto": "Todo se decidía en el tablero, con sesenta y cuatro casillas y doce piezas por bando. Quien ganaba en el tablero, ganaba en la vida. Las damas no eran un juego: eran la ley."},
 		{"tipo": "EFECTO", "efecto": "pergamino_abrir", "pos": Vector2(384, 176), "duracion": 0.9},
 		{"tipo": "DIALOGO", "nombre": "Narrador", "retrato": "",
-			"texto": "El Consejo de los Doce escribió las reglas, y el hechizo que multiplica al luchador en doce copias, una por cada pieza."},
+			"texto": "El Consejo de los Doce escribió las reglas y el hechizo que multiplica al luchador en doce copias, una por cada pieza."},
 		{"tipo": "CAMARA", "zoom": 2.4, "centro": CENTRO_TABLERO, "duracion": 1.0},
 		{"tipo": "DIALOGO", "nombre": "Narrador", "retrato": "",
-			"texto": "Mas el Imperio no cayó por una guerra, sino por una discusión sobre las reglas."},
+			"texto": "Pero el Imperio no cayó por una guerra, sino por una discusión sobre las reglas."},
 		{"tipo": "PERSONAJE", "accion": "dividir_maestros", "duracion": 0.5},
 		{"tipo": "DIALOGO", "nombre": "Maestro del norte", "retrato": "",
 			"texto": "Una ficha ha de poder capturar hacia atrás. Negarlo es negar el juego."},
@@ -57,30 +57,30 @@ func _guion() -> Array:
 			"texto": "Jamás. Una ficha que retrocede traiciona su propio avance."},
 		{"tipo": "EFECTO", "efecto": "atenuar_luz", "a": 0.45, "duracion": 1.0},
 		{"tipo": "DIALOGO", "nombre": "Narrador", "retrato": "",
-			"texto": "La discusión creció hasta partir el Imperio, y cada pedazo se llevó su propia versión de las reglas. Así nacieron las tierras, y cada tierra guarda hoy sus leyes con orgullo."},
+			"texto": "La fractura dividió el Imperio en tierras con leyes propias, pero un linaje de guardianes juró sostener el legado de generación en generación."},
 		{"tipo": "CAMARA", "zoom": 1.7, "centro": CENTRO_SALON, "duracion": 1.5},
 		{"tipo": "ESPERA", "duracion": 1.0},
 		{"tipo": "PERSONAJE", "accion": "entrar_guardian", "duracion": 0.5},
-		{"tipo": "DIALOGO", "nombre": "El último guardián", "retrato": RETRATO_NAVI,
-			"texto": "Mientras yo viva, las reglas no morirán. Las guardaré yo, aunque el Imperio ya no exista."},
+		{"tipo": "DIALOGO", "nombre": "Guardián del Linaje", "retrato": RETRATO_NAVI,
+			"texto": "Mientras viva nuestra sangre, las reglas no desaparecerán. Por eso sellé el hechizo en este pergamino: solo despertará con nuestra sangre."},
 		{"tipo": "EFECTO", "efecto": "pergamino_uso", "pos": Vector2(208, 178),
 			"circulo_pos": Vector2(208, 218), "circulo_escala": 2.2, "duracion": 2.6},
 		{"tipo": "DIALOGO", "nombre": "Narrador", "retrato": "",
-			"texto": "El guardián murió protegiendo las reglas. Pero el pergamino quedó guardado entre sus cosas... esperando a su nieto."},
+			"texto": "El linaje resistió de generación en generación hasta el abuelo de Navi, el último guardián, que murió protegiendo las reglas y dejó el pergamino aguardando a su nieto."},
 		# Paso 23 del guion: fundido a negro (EFECTO, no CAMARA).
 		{"tipo": "EFECTO", "efecto": "atenuar_luz", "a": 1.0, "duracion": 1.0},
 		{"tipo": "ESCENA", "escena": "plaza", "duracion": 0.6},
 		{"tipo": "CAMINAR", "quien": "navi",
 			"ruta": [Vector2(80, 144), Vector2(336, 144), Vector2(336, 208)], "velocidad": 85.0},
 		{"tipo": "DIALOGO", "nombre": "Narrador", "retrato": "",
-			"texto": "Muchos años después, en una aldea de España, un joven caballero duerme sin saber que la caja de su abuelo lo espera."},
+			"texto": "En una aldea de España, un joven caballero guarda el recuerdo de su abuelo mientras la caja con su legado lo espera."},
 		{"tipo": "TITULO", "duracion": 2.0},
 		{"tipo": "ESPERA", "duracion": 2.0},
 	]
 
 
 func _titulo_textos() -> Array:
-	return ["EL IMPERIO DEL TABLERO", "Prólogo — El reino antiguo"]
+	return ["EL IMPERIO DEL TABLERO", "Prólogo — El linaje y el Imperio"]
 
 
 func _nombre_fin() -> String:
@@ -122,7 +122,7 @@ func _construir_mundo(nombre: String) -> void:
 				"lado": "sur",
 			})
 			_registrar_maestro(id_s, not es_caballero, Vector2i(17 + i, 12))
-		# El ultimo guardian: entra por el oeste en el paso 19.
+		# El Guardian del Linaje: entra por el oeste en el paso 19.
 		var frames_g: Dictionary = {
 			"idle": _crear_frames(RUTA_KNIGHT_IDLE_DOWN, 4, 32, 32, "idle", 5.0, true),
 			"caminar": {

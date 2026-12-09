@@ -20,21 +20,21 @@ const RETRATO_NAVI := "res://assets/knight_idle_down.png"
 const HABLADO := {
 	"espana": [
 		"Bien jugado, muchacho. No me ganasteis con un truco: me superasteis jugada a jugada. Eso no se olvida.",
-		"Esta medalla es la llave de Rusia. Allí las fichas muerden también hacia atrás. Que el puente os acompañe.",
+		"Esta medalla os abre el paso a Rusia. Allí las fichas capturan también hacia atrás. Que el puente os acompañe.",
 		"La acepto con honor. El puente me acompañará, y Rusia me espera.",
 	],
 	"rusia": [
-		"Calculé tres saltos por delante, joven. Vos calculasteis cuatro. No tengo nada que enseñaros aquí.",
-		"Italia os espera. Allí los reyes no vuelan, y una ficha jamás toca a un rey. Recordad lo que aprendisteis: calculad hasta la última casilla.",
-		"La acepto. Calcularé hasta la última casilla, como manda esta tierra.",
+		"Calculé tres saltos por delante, joven. Vos calculasteis cuatro. Nada más tengo que enseñaros aquí.",
+		"Italia os aguarda. Allí los reyes no vuelan y ninguna ficha puede capturar a un rey. Recordad lo que aprendisteis: calculad hasta la última casilla.",
+		"La acepto. Calcularé hasta la última casilla, como exige esta tierra.",
 	],
 	"italia": [
-		"Mi muralla se abrió, retador, porque vos no dejasteis ninguna ficha sola. Eso es jugar con honor.",
-		"Brasil os espera. Allí todo es sacrificio y carnaval, y los finales se deciden por un tiempo. Que la muralla os acompañe.",
-		"La acepto. Ninguna ficha sola: así se juega con honor.",
+		"Mi muralla cedió, retador, porque no dejasteis ninguna ficha aislada. Eso es jugar con honor.",
+		"Brasil os espera. Allí el juego es vertiginoso, con sacrificios y finales donde el tempo decide. Que la muralla os acompañe.",
+		"La acepto. Ninguna ficha aislada: así se juega con honor.",
 	],
 	"brasil": [
-		"Me ganasteis antes del final. Así se juega contra mí, y lo hicisteis.",
+		"Me superasteis antes del final. Así se me enfrenta, y lo hicisteis.",
 		"Con las cuatro medallas, la Arena Mundial os abre sus puertas. El Gran Tablero, diez por diez, veinte contra veinte. Id y sed campeón.",
 		"La acepto. Cuatro medallas... y ahora, el Gran Tablero.",
 	],

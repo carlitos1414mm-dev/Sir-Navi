@@ -18,13 +18,10 @@
 # Al pisar la puerta sur (o pulsar "Salir al mapa") se abre el
 # MINIMAPA (minimapa.gd) encima de la region; elegir otra region
 # cambia de escena con region_destino, y elegir la misma solo cierra.
-# La senal salir_al_mundo se conserva por compatibilidad pero ya no
-# se emite en el flujo normal (no hay padre que la escuche).
 extends Node2D
 
 signal solicitar_dialogo(npc: Dictionary)
 signal solicitar_combate(npc: Dictionary)
-signal salir_al_mundo(id_region: String)
 
 const Datos = preload("res://scripts/regiones_datos.gd")
 const Tiles = preload("res://scripts/mapa_tiles.gd")
@@ -422,8 +419,7 @@ func mostrar_aviso(texto: String, segundos: float = 3.0) -> void:
 
 func _salir() -> void:
 	# "Salir al mapa" (o pisar la puerta sur) abre el minimapa
-	# encima de la region: no se emite salir_al_mundo (ya no hay
-	# mapa del mundo que lo escuche) y la partida no se destruye.
+	# encima de la region y la partida no se destruye.
 	if _saliendo or _minimapa != null:
 		return
 	if _dialogos != null and _dialogos.esta_activa():
@@ -504,7 +500,7 @@ func _al_solicitar_dialogo(npc: Dictionary) -> void:
 		})
 		return
 	if region_id == "internacional" and id_npc == "arbitra_elena":
-		# Elena tras la llegada a la capital: si la escena 04 ya se
+		# La Arbitra Mayor tras la llegada a la capital: si la escena 04 ya se
 		# vio, resumen de 1 pag.; si se salto, el dialogo completo
 		# es el respaldo (plan §5.3, escena 04).
 		var datos_cap: Dictionary = Guardado.cargar()

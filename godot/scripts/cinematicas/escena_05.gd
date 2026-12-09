@@ -48,7 +48,7 @@ func _guion() -> Array:
 		{"tipo": "DIALOGO", "nombre": "Sir Navi", "retrato": RETRATO_NAVI,
 			"texto": "Veinte. Somos veinte. Un ejército entero... y todos soy yo."},
 		{"tipo": "DIALOGO", "nombre": "Sir Navi", "retrato": RETRATO_NAVI,
-			"texto": "Por las cuatro medallas. Por las reglas rotas. Por mi abuelo, que murió guardándolas."},
+			"texto": "Por las cuatro medallas. Por las reglas rotas. Por vos, abuelo, que moristeis guardándolas."},
 		{"tipo": "PERSONAJE", "quien": "navi", "accion": "defender", "duracion": 1.0},
 		{"tipo": "CAMARA", "zoom": 1.5, "centro": CENTRO_ARENA, "duracion": 1.5},
 		{"tipo": "TITULO", "duracion": 2.0},

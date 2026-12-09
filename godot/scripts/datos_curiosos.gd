@@ -44,7 +44,7 @@ const DATOS_POR_NPC := {
 			"Dicen por aquí que ninguna ficha osa tocar a un rey: una ficha nunca puede capturar un rey, y si hay que capturar, primero van los reyes. El rey es intocable para las fichas.",
 		],
 		"vinador": [
-			"¿Sabías que en las damas inglesas, que también usan reyes cortos como los nuestros, dos reyes ganan a un rey casi siempre? En 12.200 posiciones, solo 10 se salvan… y ni la esquina doble salva al rey solitario.",
+			"¿Sabías que en las tierras de reyes cortos como los nuestros, dos reyes ganan a un rey casi siempre? En doce mil doscientas posiciones, solo diez se salvan… y ni la esquina doble salva al rey solitario.",
 		],
 	},
 	"brasil": {
@@ -56,19 +56,19 @@ const DATOS_POR_NPC := {
 			"¿Sabías que aquí una ficha puede atravesar la fila de coronación y seguir siendo ficha? Si no termina ahí, no se corona: puede capturar hacia atrás y seguir su camino como si nada.",
 		],
 		"musico": [
-			"Dicen que las damas brasileñas son la variante oficial del campeonato de Brasil, la más cercana al juego internacional en tablero pequeño. Por eso aquí las partidas son un carnaval de sacrificios.",
+			"Dicen que las damas brasileñas son la variante más cercana al juego internacional en tablero pequeño. Por eso aquí las partidas son un carnaval de sacrificios.",
 		],
 	},
 	"internacional": {
 		"vendedor_banderas": [
-			"¿Sabías que aquí se juega el campeonato mundial de la FMJD? El que gana esta arena se lleva la Corona Mundial, la corona dorada del campeón del mundo.",
+			"¿Sabías que aquí se juega el Gran Torneo Mundial? El que gana esta arena se lleva la Corona Mundial, la corona dorada del campeón del mundo.",
 			"Mira el tablero, forastero: diez por diez, veinte piezas por bando. Más casillas, más piezas, más espacio para maniobrar… y la gran diagonal cruzándolo como una carretera.",
 		],
 		"periodista": [
-			"¿Sabías que en los torneos serios no se elige la apertura? Las tres primeras jugadas se sortean de una baraja de 144 sorteos, desde 1934, y el mismo sorteo se juega dos veces con los colores cambiados.",
+			"¿Sabías que en los torneos serios no se elige la apertura? Las tres primeras jugadas se sortean de una baraja de ciento cuarenta y cuatro sorteos, y el mismo sorteo se juega dos veces con los colores cambiados.",
 		],
 		"veterano": [
-			"Dicen que una máquina llamada Chinook resolvió las damas en 2007, después de 18 años calculando. ¿El resultado? Que con juego perfecto de ambos lados, la partida es tablas. Por eso aquí nadie se rinde antes de tiempo.",
+			"Dicen que una máquina antigua llamada Chinook resolvió las damas clásicas tras dieciocho años calculando. ¿El resultado? Que con juego perfecto de ambos lados, la partida es tablas. Por eso aquí nadie se rinde antes de tiempo.",
 		],
 	},
 }

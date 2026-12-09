@@ -29,24 +29,24 @@ func _guion() -> Array:
 			"texto": "Cuatro medallas. Cuatro tierras. Y al fin, la capital."},
 		{"tipo": "CAMINAR", "quien": "elena",
 			"ruta": [Vector2(384, 64), Vector2(384, 288)], "velocidad": 110.0},
-		{"tipo": "DIALOGO", "nombre": "Árbitra Elena, de la FMJD", "retrato": "",
-			"texto": "Bienvenido a la capital, Sir Navi. La Arena Mundial os esperaba. Yo soy la Árbitra Elena, de la FMJD."},
-		{"tipo": "DIALOGO", "nombre": "Árbitra Elena, de la FMJD", "retrato": "",
-			"texto": "Aquí se juega con las reglas del mundo: tablero de diez por diez, veinte piezas por bando. Comer hacia atrás, volar con el rey y comer lo máximo posible."},
+		{"tipo": "DIALOGO", "nombre": "Árbitra Mayor del Gran Tablero", "retrato": "",
+			"texto": "Sed bienvenido a la capital, Sir Navi. La Arena Mundial os esperaba. Soy la Árbitra Mayor del Gran Tablero."},
+		{"tipo": "DIALOGO", "nombre": "Árbitra Mayor del Gran Tablero", "retrato": "",
+			"texto": "Aquí rigen las reglas internacionales: tablero de diez por diez, veinte piezas por bando, captura hacia atrás, reyes que recorren la diagonal y captura mayoritaria."},
 		{"tipo": "ESCENA", "escena": "arena", "duracion": 0.6},
 		{"tipo": "CAMARA", "zoom": 1.5, "centro": CENTRO_ARENA, "duracion": 2.0},
 		{"tipo": "CAMINAR", "quien": "navi",
 			"ruta": [Vector2(384, 496), Vector2(384, 400)], "velocidad": 85.0},
 		{"tipo": "DIALOGO", "nombre": "Sir Navi", "retrato": RETRATO_NAVI,
-			"texto": "El Gran Tablero... Diez por diez. Más grande que todo lo que he jugado en mi vida."},
+			"texto": "El Gran Tablero... Diez por diez. Más grande que cualquiera que haya jugado."},
 		{"tipo": "CAMARA", "zoom": 2.4, "centro": CENTRO_TABLERO, "duracion": 1.0},
 		{"tipo": "DIALOGO", "nombre": "Sir Navi", "retrato": RETRATO_NAVI,
-			"texto": "Vacío. Como el salón del Imperio antiguo: un tablero sin jugadores, esperando a alguien."},
+			"texto": "Imponente y silencioso, como el salón de un Imperio que aguarda su unidad."},
 		{"tipo": "DIALOGO", "nombre": "Sir Navi", "retrato": RETRATO_NAVI,
-			"texto": "Abuelo, vuestra carta decía: el tablero grande no perdona. Pues aquí estoy. Ya no hay más tierras detrás de mí."},
+			"texto": "Abuelo, vuestra carta decía que el tablero grande no perdona. Aquí estoy. Ya no queda camino detrás."},
 		{"tipo": "EFECTO", "efecto": "avivar_luz", "duracion": 1.0},
-		{"tipo": "DIALOGO", "nombre": "Árbitra Elena, de la FMJD", "retrato": "",
-			"texto": "El Campeón os espera al otro lado del tablero. Pero antes sabed esto: aquí el pergamino no se enciende como en las tierras. Aquí el hechizo es mayor."},
+		{"tipo": "DIALOGO", "nombre": "Árbitra Mayor del Gran Tablero", "retrato": "",
+			"texto": "El Campeón os aguarda al otro lado. Tened presente que el pergamino se adapta a este tablero: aquí el hechizo despliega veinte copias."},
 		# Paso 17 del guion: Navi saca el pergamino y lo mira (una
 		# pausa; el pergamino se desenrolla en el paso 18).
 		{"tipo": "PERSONAJE", "quien": "navi", "accion": "idle", "duracion": 0.8},
@@ -130,8 +130,8 @@ func _construir_mundo(nombre: String) -> void:
 
 func _al_terminar_integrado() -> void:
 	# Escena de entrada, sin repeticion: el salto tambien marca
-	# capital_vista (el respaldo es el dialogo completo de Elena,
-	# plan §5.3), pero queda registrado que se salto para que Elena
+	# capital_vista (el respaldo es el dialogo completo de la Arbitra Mayor,
+	# plan §5.3), pero queda registrado que se salto para que la Arbitra Mayor
 	# no de el resumen de 1 pag. en ese caso.
 	EstadoJuego.capital_vista = true
 	EstadoJuego.capital_saltada = _saltado
