@@ -51,4 +51,4 @@ Abre https://carlitos1414mm-dev.github.io/Sir-Navi/ en el navegador y juega dire
 
 ## Licencia
 
-MIT — ver [LICENSE](LICENSE).
+© 2026 Carlos Macías — Todos los derechos reservados. Ver [LICENSE](LICENSE).
