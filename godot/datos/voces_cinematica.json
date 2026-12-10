@@ -70,7 +70,7 @@
       "personaje": "Guardián del Linaje",
       "voz": "vdc_2561_es_mx",
       "velocidad": 80,
-      "texto": "Mientras viva nuestra sangre, las reglas no desaparecerán. Por eso sellé el hechizo en este pergamino: solo despertará con nuestra sangre."
+      "texto": "Mientras viva nuestra sangre, las reglas no desaparecerán. Por eso sellé el hechizo en este pergamino: solo despertará con mi linaje."
     },
     {
       "indice": 10,
@@ -112,7 +112,7 @@
       "personaje": "Carta del abuelo",
       "voz": "vdc_2561_es_mx",
       "velocidad": 80,
-      "texto": "Las reglas se rompieron. Alguien tiene que volver a unirlas. Empieza por España. Y cuando llegues a la capital, recuerda: el tablero grande no perdona."
+      "texto": "Las reglas se rompieron. Alguien tiene que volver a unirlas. Empieza por tu tierra: España. Y cuando llegues a la capital, recuerda: el tablero grande no perdona."
     },
     {
       "indice": 4,
@@ -180,7 +180,7 @@
       "personaje": "Árbitra Mayor del Gran Tablero",
       "voz": "MAI_01_es_mx",
       "velocidad": 90,
-      "texto": "Sed bienvenido a la capital, Sir Navi. La Arena Mundial os esperaba. Soy la Árbitra Mayor del Gran Tablero."
+      "texto": "Sed bienvenido a la capital, Sir Navi. La Arena Mundial os aguardaba. Soy la Árbitra Mayor del Gran Tablero."
     },
     {
       "indice": 3,
@@ -304,7 +304,7 @@
       "personaje": "Sumo Sacerdote Solrac",
       "voz": "vdc_NOID19_es_mx",
       "velocidad": 80,
-      "texto": "Veinte contra veinte. El tablero más grande, el hechizo más grande. Que hable el juego."
+      "texto": "Veinte contra veinte. El tablero más grande, el hechizo más amplio. Que hable el juego."
     },
     {
       "indice": 7,

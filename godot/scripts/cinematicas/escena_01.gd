@@ -65,7 +65,7 @@ const PASOS := [
 	{"tipo": "EFECTO", "efecto": "pergamino_abrir", "duracion": 0.9},
 	{"tipo": "CAMARA", "zoom": 2.8, "centro": Vector2(336, 208), "duracion": 1.0},
 	{"tipo": "DIALOGO", "nombre": "Carta del abuelo", "retrato": "",
-		"texto": "Las reglas se rompieron. Alguien tiene que volver a unirlas. Empieza por España. Y cuando llegues a la capital, recuerda: el tablero grande no perdona."},
+		"texto": "Las reglas se rompieron. Alguien tiene que volver a unirlas. Empieza por tu tierra: España. Y cuando llegues a la capital, recuerda: el tablero grande no perdona."},
 	{"tipo": "DIALOGO", "nombre": "Sir Navi", "retrato": RETRATO_NAVI,
 		"texto": "Abuelo... vos fuisteis el último guardián, y moristeis protegiendo las reglas."},
 	{"tipo": "ESPERA", "duracion": 1.0},

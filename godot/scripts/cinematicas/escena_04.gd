@@ -30,7 +30,7 @@ func _guion() -> Array:
 		{"tipo": "CAMINAR", "quien": "elena",
 			"ruta": [Vector2(384, 64), Vector2(384, 288)], "velocidad": 110.0},
 		{"tipo": "DIALOGO", "nombre": "Árbitra Mayor del Gran Tablero", "retrato": "",
-			"texto": "Sed bienvenido a la capital, Sir Navi. La Arena Mundial os esperaba. Soy la Árbitra Mayor del Gran Tablero."},
+			"texto": "Sed bienvenido a la capital, Sir Navi. La Arena Mundial os aguardaba. Soy la Árbitra Mayor del Gran Tablero."},
 		{"tipo": "DIALOGO", "nombre": "Árbitra Mayor del Gran Tablero", "retrato": "",
 			"texto": "Aquí rigen las reglas internacionales: tablero de diez por diez, veinte piezas por bando, captura hacia atrás, reyes que recorren la diagonal y captura mayoritaria."},
 		{"tipo": "ESCENA", "escena": "arena", "duracion": 0.6},

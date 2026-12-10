@@ -62,7 +62,7 @@ func _guion() -> Array:
 		{"tipo": "ESPERA", "duracion": 1.0},
 		{"tipo": "PERSONAJE", "accion": "entrar_guardian", "duracion": 0.5},
 		{"tipo": "DIALOGO", "nombre": "Guardián del Linaje", "retrato": RETRATO_NAVI,
-			"texto": "Mientras viva nuestra sangre, las reglas no desaparecerán. Por eso sellé el hechizo en este pergamino: solo despertará con nuestra sangre."},
+			"texto": "Mientras viva nuestra sangre, las reglas no desaparecerán. Por eso sellé el hechizo en este pergamino: solo despertará con mi linaje."},
 		{"tipo": "EFECTO", "efecto": "pergamino_uso", "pos": Vector2(208, 178),
 			"circulo_pos": Vector2(208, 218), "circulo_escala": 2.2, "duracion": 2.6},
 		{"tipo": "DIALOGO", "nombre": "Narrador", "retrato": "",

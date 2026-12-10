@@ -65,7 +65,7 @@ func _guion() -> Array:
 		{"tipo": "CAMARA", "zoom": 1.5, "centro": CENTRO_ARENA, "duracion": 1.5},
 		{"tipo": "ESPERA", "duracion": 1.0},
 		{"tipo": "DIALOGO", "nombre": "Sumo Sacerdote Solrac", "retrato": "",
-			"texto": "Veinte contra veinte. El tablero más grande, el hechizo más grande. Que hable el juego."},
+			"texto": "Veinte contra veinte. El tablero más grande, el hechizo más amplio. Que hable el juego."},
 		{"tipo": "DIALOGO", "nombre": "Sir Navi", "retrato": RETRATO_NAVI,
 			"texto": "Que hable el juego. Por mi abuelo, y por todas las reglas."},
 		{"tipo": "EFECTO", "efecto": "tablero_iluminado", "duracion": 1.0},

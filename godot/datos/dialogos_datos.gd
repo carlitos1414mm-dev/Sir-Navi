@@ -41,7 +41,7 @@ static func intro_historia() -> Dictionary:
 		"retrato": RETRATO_NAVI,
 		"paginas": [
 			"Entre las cosas de mi abuelo encontré un pergamino sellado con doce runas. Al tocarlo, un círculo mágico se encendió bajo mis pies.",
-			"Con el pergamino venía una carta corta: «Las reglas se rompieron. Alguien tiene que volver a unirlas. Empieza por España. Y cuando llegues a la capital, recuerda: el tablero grande no perdona».",
+			"Con el pergamino venía una carta corta: «Las reglas se rompieron. Alguien tiene que volver a unirlas. Empieza por tu tierra: España. Y cuando llegues a la capital, recuerda: el tablero grande no perdona».",
 			"Mi abuelo fue el último guardián de las reglas del Imperio del Tablero, y murió protegiéndolas. Yo no soy un príncipe ni un elegido. Soy un jugador de pueblo. Pero este pergamino es mío por derecho de sangre: por mi honor, reuniré las reglas dispersas y unificaré el Imperio.",
 		],
 	}
@@ -61,7 +61,7 @@ static func intro_historia_resumen() -> Dictionary:
 		"retrato": RETRATO_NAVI,
 		"paginas": [
 			"Entre las cosas de mi abuelo encontré un pergamino sellado con doce runas. Al tocarlo, un círculo mágico se encendió bajo mis pies.",
-			"Con el pergamino venía una carta: «Las reglas se rompieron. Alguien tiene que volver a unirlas. Empieza por España. Y cuando llegues a la capital, recuerda: el tablero grande no perdona». Mi abuelo fue el último guardián y murió protegiéndolas. Por mi honor, reuniré las reglas y unificaré el Imperio.",
+			"Con el pergamino venía una carta: «Las reglas se rompieron. Alguien tiene que volver a unirlas. Empieza por tu tierra: España. Y cuando llegues a la capital, recuerda: el tablero grande no perdona». Mi abuelo fue el último guardián y murió protegiéndolas. Por mi honor, reuniré las reglas y unificaré el Imperio.",
 		],
 	}
 
@@ -471,8 +471,8 @@ static func entrenadores(id_region: String) -> Array:
 					"movimiento": "finales_10x10",
 					"leccion": "Los finales de reyes voladores en tablero grande",
 					"previas": [
-						"Soy la campeona de los finales 10×10. En el tablero grande, los finales son otra cosa. Te enseño a cerrarlos.",
-						"Hay más casillas para huir, el rey solitario es mucho más difícil de acorralar y el reloj de 40 jugadas sin captura ni avance manda.",
+						"Soy la campeona de los finales diez por diez. En el tablero grande, los finales son otra cosa. Te enseño a cerrarlos.",
+						"Hay más casillas para huir, el rey solitario es mucho más difícil de acorralar y el reloj de cuarenta jugadas sin captura ni avance manda.",
 						"Te enseño a contar el final, a usar el tempo y a no dejar que un final ganado se escape por el reloj. Lección: en el tablero grande, ganar el final es saber cuándo parar de perseguir y cuándo cerrar la red.",
 					],
 					"victoria": [
