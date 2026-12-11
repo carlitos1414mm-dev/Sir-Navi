@@ -24,6 +24,7 @@ const Datos = preload("res://scripts/regiones_datos.gd")
 const DatosDialogos = preload("res://datos/dialogos_datos.gd")
 const EstadoJuego = preload("res://scripts/estado_juego.gd")
 const Minimapa = preload("res://scripts/minimapa.gd")
+const Idioma = preload("res://scripts/idioma.gd")
 
 const COLOR_TITULO := Color(1.0, 0.85, 0.4)
 const COLOR_TEXTO := Color(1.0, 0.96, 0.85)
@@ -38,15 +39,30 @@ var _minimapa: Control = null
 var _boton_nueva: Button
 var _boton_cargar: Button
 var _boton_libre: Button
+var _fila_idioma: HBoxContainer
+var _boton_es: Button
+var _boton_en: Button
+var _subtitulo: Label
+var _etiqueta_pie: Label
 var _etiqueta_resumen: Label
 var _panel_libre: PanelContainer
+var _titulo_libre: Label
+var _etiqueta_tierra: Label
+var _etiqueta_dificultad: Label
+var _nota_libre: Label
+var _boton_jugar_libre: Button
+var _boton_volver_libre: Button
 var _selector_tierra: OptionButton
 var _selector_dificultad: OptionButton
 var _modal: PanelContainer
+var _titulo_modal: Label
+var _texto_modal: Label
+var _boton_borrar_modal: Button
 var _boton_cancelar: Button
 
 
 func _ready() -> void:
+	Idioma.inicializar()
 	_datos = Guardado.cargar()
 	_hay_guardado = _existe_guardado(_datos)
 	_construir()
@@ -104,8 +120,9 @@ func _construir() -> void:
 	add_child(titulo)
 
 	var subtitulo := Label.new()
+	_subtitulo = subtitulo
 	subtitulo.name = "Subtitulo"
-	subtitulo.text = "EL IMPERIO DEL TABLERO"
+	subtitulo.text = Idioma.T("EL IMPERIO DEL TABLERO")
 	subtitulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	subtitulo.add_theme_font_size_override("font_size", 28)
 	subtitulo.add_theme_color_override("font_color", COLOR_TEXTO)
@@ -124,20 +141,41 @@ func _construir() -> void:
 	version_beta.add_theme_constant_override("outline_size", 6)
 	add_child(version_beta)
 
-	_boton_nueva = _crear_boton("Nueva partida")
+	_boton_nueva = _crear_boton(Idioma.T("Nueva partida"))
 	_boton_nueva.pressed.connect(_al_nueva_partida)
 	add_child(_boton_nueva)
 
-	_boton_cargar = _crear_boton("Cargar partida")
+	_boton_cargar = _crear_boton(Idioma.T("Cargar partida"))
 	_boton_cargar.pressed.connect(_al_cargar_partida)
 	if not _hay_guardado:
 		_boton_cargar.disabled = true
-		_boton_cargar.text = "Cargar partida (sin partida guardada)"
+		_boton_cargar.text = Idioma.T("Cargar partida (sin partida guardada)")
 	add_child(_boton_cargar)
 
-	_boton_libre = _crear_boton("Modo libre")
+	_boton_libre = _crear_boton(Idioma.T("Modo libre"))
 	_boton_libre.pressed.connect(_al_modo_libre)
 	add_child(_boton_libre)
+
+	# Selector de idioma: dos botones con el nombre de cada idioma
+	# (se leen igual en ambos idiomas), visible sin entrar en submenús.
+	# El botón del idioma activo va deshabilitado. Al pulsar cambia el
+	# idioma, lo guarda y redibuja el menú en el acto.
+	_fila_idioma = HBoxContainer.new()
+	_fila_idioma.add_theme_constant_override("separation", 16)
+	add_child(_fila_idioma)
+	_boton_es = Button.new()
+	_boton_es.text = Idioma.T("Español")
+	_boton_es.add_theme_font_size_override("font_size", 28)
+	_boton_es.custom_minimum_size = Vector2(232, 56)
+	_boton_es.pressed.connect(_al_idioma_es)
+	_fila_idioma.add_child(_boton_es)
+	_boton_en = Button.new()
+	_boton_en.text = Idioma.T("English")
+	_boton_en.add_theme_font_size_override("font_size", 28)
+	_boton_en.custom_minimum_size = Vector2(232, 56)
+	_boton_en.pressed.connect(_al_idioma_en)
+	_fila_idioma.add_child(_boton_en)
+	_actualizar_botones_idioma()
 
 	_etiqueta_resumen = Label.new()
 	_etiqueta_resumen.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -150,8 +188,9 @@ func _construir() -> void:
 	add_child(_etiqueta_resumen)
 
 	var pie := Label.new()
+	_etiqueta_pie = pie
 	pie.name = "Pie"
-	pie.text = "Toca una opción o usa las flechas · Enter para confirmar"
+	pie.text = Idioma.T("Toca una opción o usa las flechas · Enter para confirmar")
 	pie.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pie.add_theme_font_size_override("font_size", 18)
 	pie.add_theme_color_override("font_color", Color(0.8, 0.78, 0.7))
@@ -179,9 +218,9 @@ func _resumen_guardado() -> String:
 	var regiones: int = (_datos.get("regiones_desbloqueadas", PackedStringArray()) as PackedStringArray).size()
 	var medallas: int = (_datos.get("medallas", PackedStringArray()) as PackedStringArray).size()
 	var entrenadores: int = (_datos.get("entrenadores_vencidos", PackedStringArray()) as PackedStringArray).size()
-	return "Partida guardada: %d/5 regiones · %d medallas · %d entrenadores vencidos · Última: %s" % [
+	return Idioma.T("Partida guardada: %d/5 regiones · %d medallas · %d entrenadores vencidos · Última: %s", [
 		regiones, medallas, entrenadores,
-		DatosDialogos.nombre_region(String(_datos.get("ultima_region", "espana")))]
+		Idioma.T(DatosDialogos.nombre_region(String(_datos.get("ultima_region", "espana"))))])
 
 
 func _crear_boton(texto: String) -> Button:
@@ -221,6 +260,10 @@ func _actualizar_layout() -> void:
 		boton.position = Vector2((vp.x - 480) / 2, y)
 		boton.size = Vector2(480, 64)
 		y += 84.0
+	# Selector de idioma: cuarto botón, visible sin submenús.
+	_fila_idioma.position = Vector2((vp.x - 480) / 2, y)
+	_fila_idioma.size = Vector2(480, 56)
+	y += 76.0
 	_etiqueta_resumen.position = Vector2(0, y + 8)
 	_etiqueta_resumen.size = Vector2(vp.x, 30)
 	if _panel_libre != null:
@@ -229,6 +272,77 @@ func _actualizar_layout() -> void:
 	if _modal != null:
 		_modal.position = Vector2((vp.x - 560) / 2, (vp.y - 260) / 2)
 		_modal.size = Vector2(560, 260)
+
+
+# --- Cambio de idioma (menú principal) ---
+
+func _al_idioma_es() -> void:
+	Idioma.cambiar("es")
+	_refrescar_textos()
+
+
+func _al_idioma_en() -> void:
+	Idioma.cambiar("en")
+	_refrescar_textos()
+
+
+# El botón del idioma activo va deshabilitado: así se ve cuál está.
+func _actualizar_botones_idioma() -> void:
+	_boton_es.disabled = Idioma.idioma() == "es"
+	_boton_en.disabled = Idioma.idioma() == "en"
+
+
+# Redibuja todos los textos del menú en el idioma actual (botones,
+# resumen, panel de modo libre y modal). Los selectores se reconstruyen
+# para traducir sus items; se conserva la selección.
+func _refrescar_textos() -> void:
+	_subtitulo.text = Idioma.T("EL IMPERIO DEL TABLERO")
+	_boton_nueva.text = Idioma.T("Nueva partida")
+	if _hay_guardado:
+		_boton_cargar.text = Idioma.T("Cargar partida")
+	else:
+		_boton_cargar.text = Idioma.T("Cargar partida (sin partida guardada)")
+	_boton_libre.text = Idioma.T("Modo libre")
+	_actualizar_botones_idioma()
+	if _hay_guardado:
+		_etiqueta_resumen.text = _resumen_guardado()
+	_etiqueta_pie.text = Idioma.T("Toca una opción o usa las flechas · Enter para confirmar")
+	if _titulo_libre != null:
+		_titulo_libre.text = Idioma.T("Modo libre")
+	if _etiqueta_tierra != null:
+		_etiqueta_tierra.text = Idioma.T("Tierra (tablero)")
+	if _etiqueta_dificultad != null:
+		_etiqueta_dificultad.text = Idioma.T("Dificultad")
+	if _nota_libre != null:
+		_nota_libre.text = Idioma.T("Sin historia ni progreso: una sola partida contra la máquina.")
+	if _boton_jugar_libre != null:
+		_boton_jugar_libre.text = Idioma.T("JUGAR")
+	if _boton_volver_libre != null:
+		_boton_volver_libre.text = Idioma.T("Volver")
+	if _selector_tierra != null:
+		var sel_tierra: int = _selector_tierra.selected
+		_selector_tierra.clear()
+		for id in Datos.ORDEN_REGIONES:
+			var n: int = int(TAMANO_TABLERO[id])
+			_selector_tierra.add_item(Idioma.T("%s — tablero %dx%d", [Idioma.T(DatosDialogos.nombre_region(id)), n, n]))
+			_selector_tierra.set_item_metadata(_selector_tierra.item_count - 1, id)
+		_selector_tierra.selected = sel_tierra
+	if _selector_dificultad != null:
+		var sel_dif: int = _selector_dificultad.selected
+		_selector_dificultad.clear()
+		_selector_dificultad.add_item(Idioma.T("Entrenador"))
+		_selector_dificultad.set_item_metadata(0, "entrenador")
+		_selector_dificultad.add_item(Idioma.T("Jefe"))
+		_selector_dificultad.set_item_metadata(1, "jefe")
+		_selector_dificultad.selected = sel_dif
+	if _titulo_modal != null:
+		_titulo_modal.text = Idioma.T("¿Empezar una partida nueva?")
+	if _texto_modal != null:
+		_texto_modal.text = Idioma.T("Ya tienes una partida guardada. Si empiezas una nueva, ese progreso se perderá cuando la partida nueva se guarde por primera vez.")
+	if _boton_cancelar != null:
+		_boton_cancelar.text = Idioma.T("Cancelar")
+	if _boton_borrar_modal != null:
+		_boton_borrar_modal.text = Idioma.T("Borrar y empezar")
 
 
 # --- Panel de modo libre ---
@@ -253,14 +367,16 @@ func _construir_panel_libre() -> void:
 	_panel_libre.add_child(columna)
 
 	var titulo := Label.new()
-	titulo.text = "Modo libre"
+	_titulo_libre = titulo
+	titulo.text = Idioma.T("Modo libre")
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	titulo.add_theme_font_size_override("font_size", 30)
 	titulo.add_theme_color_override("font_color", COLOR_TITULO)
 	columna.add_child(titulo)
 
 	var etiqueta_tierra := Label.new()
-	etiqueta_tierra.text = "Tierra (tablero)"
+	_etiqueta_tierra = etiqueta_tierra
+	etiqueta_tierra.text = Idioma.T("Tierra (tablero)")
 	etiqueta_tierra.add_theme_font_size_override("font_size", 22)
 	etiqueta_tierra.add_theme_color_override("font_color", COLOR_TEXTO)
 	columna.add_child(etiqueta_tierra)
@@ -269,28 +385,30 @@ func _construir_panel_libre() -> void:
 	_selector_tierra.add_theme_font_size_override("font_size", 22)
 	for id in Datos.ORDEN_REGIONES:
 		var n: int = int(TAMANO_TABLERO[id])
-		_selector_tierra.add_item("%s — tablero %dx%d" % [DatosDialogos.nombre_region(id), n, n])
+		_selector_tierra.add_item(Idioma.T("%s — tablero %dx%d", [Idioma.T(DatosDialogos.nombre_region(id)), n, n]))
 		_selector_tierra.set_item_metadata(_selector_tierra.item_count - 1, id)
 	_selector_tierra.selected = 0
 	columna.add_child(_selector_tierra)
 
 	var etiqueta_dificultad := Label.new()
-	etiqueta_dificultad.text = "Dificultad"
+	_etiqueta_dificultad = etiqueta_dificultad
+	etiqueta_dificultad.text = Idioma.T("Dificultad")
 	etiqueta_dificultad.add_theme_font_size_override("font_size", 22)
 	etiqueta_dificultad.add_theme_color_override("font_color", COLOR_TEXTO)
 	columna.add_child(etiqueta_dificultad)
 
 	_selector_dificultad = OptionButton.new()
 	_selector_dificultad.add_theme_font_size_override("font_size", 22)
-	_selector_dificultad.add_item("Entrenador")
+	_selector_dificultad.add_item(Idioma.T("Entrenador"))
 	_selector_dificultad.set_item_metadata(0, "entrenador")
-	_selector_dificultad.add_item("Jefe")
+	_selector_dificultad.add_item(Idioma.T("Jefe"))
 	_selector_dificultad.set_item_metadata(1, "jefe")
 	_selector_dificultad.selected = 0
 	columna.add_child(_selector_dificultad)
 
 	var nota := Label.new()
-	nota.text = "Sin historia ni progreso: una sola partida contra la máquina."
+	_nota_libre = nota
+	nota.text = Idioma.T("Sin historia ni progreso: una sola partida contra la máquina.")
 	nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nota.add_theme_font_size_override("font_size", 18)
 	nota.add_theme_color_override("font_color", Color(0.8, 0.78, 0.7))
@@ -301,7 +419,8 @@ func _construir_panel_libre() -> void:
 	columna.add_child(fila)
 
 	var boton_jugar := Button.new()
-	boton_jugar.text = "JUGAR"
+	_boton_jugar_libre = boton_jugar
+	boton_jugar.text = Idioma.T("JUGAR")
 	boton_jugar.add_theme_font_size_override("font_size", 26)
 	boton_jugar.custom_minimum_size = Vector2(0, 60)
 	boton_jugar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -309,7 +428,8 @@ func _construir_panel_libre() -> void:
 	fila.add_child(boton_jugar)
 
 	var boton_volver := Button.new()
-	boton_volver.text = "Volver"
+	_boton_volver_libre = boton_volver
+	boton_volver.text = Idioma.T("Volver")
 	boton_volver.add_theme_font_size_override("font_size", 22)
 	boton_volver.custom_minimum_size = Vector2(0, 60)
 	boton_volver.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -339,14 +459,16 @@ func _construir_modal() -> void:
 	_modal.add_child(columna)
 
 	var titulo := Label.new()
-	titulo.text = "¿Empezar una partida nueva?"
+	_titulo_modal = titulo
+	titulo.text = Idioma.T("¿Empezar una partida nueva?")
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	titulo.add_theme_font_size_override("font_size", 26)
 	titulo.add_theme_color_override("font_color", COLOR_TITULO)
 	columna.add_child(titulo)
 
 	var texto := Label.new()
-	texto.text = "Ya tienes una partida guardada. Si empiezas una nueva, ese progreso se perderá cuando la partida nueva se guarde por primera vez."
+	_texto_modal = texto
+	texto.text = Idioma.T("Ya tienes una partida guardada. Si empiezas una nueva, ese progreso se perderá cuando la partida nueva se guarde por primera vez.")
 	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	texto.add_theme_font_size_override("font_size", 20)
 	texto.add_theme_color_override("font_color", COLOR_TEXTO)
@@ -357,7 +479,7 @@ func _construir_modal() -> void:
 	columna.add_child(fila)
 
 	_boton_cancelar = Button.new()
-	_boton_cancelar.text = "Cancelar"
+	_boton_cancelar.text = Idioma.T("Cancelar")
 	_boton_cancelar.add_theme_font_size_override("font_size", 22)
 	_boton_cancelar.custom_minimum_size = Vector2(0, 56)
 	_boton_cancelar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -365,7 +487,8 @@ func _construir_modal() -> void:
 	fila.add_child(_boton_cancelar)
 
 	var boton_borrar := Button.new()
-	boton_borrar.text = "Borrar y empezar"
+	_boton_borrar_modal = boton_borrar
+	boton_borrar.text = Idioma.T("Borrar y empezar")
 	boton_borrar.add_theme_font_size_override("font_size", 22)
 	boton_borrar.custom_minimum_size = Vector2(0, 56)
 	boton_borrar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -449,6 +572,7 @@ func _al_modo_libre() -> void:
 	_boton_nueva.visible = false
 	_boton_cargar.visible = false
 	_boton_libre.visible = false
+	_fila_idioma.visible = false
 	_etiqueta_resumen.visible = false
 	_selector_tierra.grab_focus()
 
@@ -458,6 +582,7 @@ func _al_volver_del_libre() -> void:
 	_boton_nueva.visible = true
 	_boton_cargar.visible = true
 	_boton_libre.visible = true
+	_fila_idioma.visible = true
 	_etiqueta_resumen.visible = true
 	_boton_libre.grab_focus()
 

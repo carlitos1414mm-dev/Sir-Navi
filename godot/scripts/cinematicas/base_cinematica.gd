@@ -39,6 +39,7 @@ const VozCinematica = preload("res://scripts/cinematicas/voz_cinematica.gd")
 const MapaTiles = preload("res://scripts/mapa_tiles.gd")
 const EstadoJuego = preload("res://scripts/estado_juego.gd")
 const Guardado = preload("res://scripts/guardado.gd")
+const Idioma = preload("res://scripts/idioma.gd")
 
 const TILE := 32
 const COLOR_TITULO := Color(1.0, 0.85, 0.3)
@@ -164,6 +165,7 @@ func _accion_personaje_propia(_paso: Dictionary, _gen: int) -> void:
 # ------------------------------------------------------------------
 
 func _ready() -> void:
+	Idioma.inicializar()
 	_pasos = _guion()
 	total_pasos = _pasos.size()
 	_construir_frames_comunes()
@@ -412,14 +414,14 @@ func _construir_salon(ancho: int = 24, alto: int = 13, tablero_y0: int = 2, con_
 # "especial": .., "defender": .., "inclinarse": .., "hablar": ..}.
 # Solo "idle" es obligatorio; las demas se usan si existen.
 func _registrar_personaje(nombre: String, frames: Dictionary, pos: Vector2,
-		escala: float = 1.0, modulate: Color = Color.WHITE, z: int = 0) -> AnimatedSprite2D:
+		escala: float = 1.0, tinte: Color = Color.WHITE, z: int = 0) -> AnimatedSprite2D:
 	var sprite := AnimatedSprite2D.new()
 	sprite.name = nombre
 	sprite.sprite_frames = frames["idle"]
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sprite.position = pos
 	sprite.scale = Vector2(escala, escala)
-	sprite.modulate = modulate
+	sprite.modulate = tinte
 	sprite.z_index = z
 	_mundo.add_child(sprite)
 	sprite.play("idle")
@@ -461,7 +463,7 @@ func _poner_frames(nombre: String, rol: String) -> void:
 # filas mas cercanas al jugador, solo casillas oscuras.
 func _casillas_iniciales(n: int, blancas: bool, cantidad: int) -> Array:
 	# Misma formula que animaciones.gd::_casillas_iniciales.
-	var filas_por_bando: int = cantidad / (n / 2)
+	var filas_por_bando: int = int(cantidad / (n / 2.0))
 	var casillas: Array = []
 	if blancas:
 		for fila in range(n - filas_por_bando, n):
@@ -488,11 +490,11 @@ func _destinos_formacion(n: int, blancas: bool, cantidad: int, fila0: int, col0:
 
 # Formacion instantanea (sin vuelo): los originales ya estan en
 # su sitio. Las copias aparecen de golpe, en idle.
-func _formacion_instantanea(nombre: String, destinos: Array, modulate: Color = Color(-1, -1, -1, -1)) -> void:
+func _formacion_instantanea(nombre: String, destinos: Array, color_tinte: Color = Color(-1, -1, -1, -1)) -> void:
 	var sprite: AnimatedSprite2D = _personajes.get(nombre)
 	if sprite == null:
 		return
-	var tinte: Color = modulate if modulate.r >= 0.0 else sprite.modulate
+	var tinte: Color = color_tinte if color_tinte.r >= 0.0 else sprite.modulate
 	for destino in destinos:
 		# El original ya esta en su casilla: no se duplica.
 		if sprite.position.distance_to(_centro_casilla(destino.y, destino.x)) < 20.0:
@@ -538,7 +540,7 @@ func _construir_ui() -> void:
 	_dialogos.dialogo_terminado.connect(_al_dialogo_cerrado)
 	_boton_saltar = Button.new()
 	_boton_saltar.name = "Saltar"
-	_boton_saltar.text = "SALTAR ▸"
+	_boton_saltar.text = Idioma.T("SALTAR ▸")
 	_boton_saltar.add_theme_font_size_override("font_size", 22)
 	_boton_saltar.add_theme_color_override("font_color", Color(1.0, 0.85, 0.4))
 	var estilo := StyleBoxFlat.new()
@@ -564,7 +566,7 @@ func _construir_ui() -> void:
 	_titulo_fondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	capa_ui.add_child(_titulo_fondo)
 	_titulo_principal = Label.new()
-	_titulo_principal.text = String(textos[0])
+	_titulo_principal.text = Idioma.T(String(textos[0]))
 	_titulo_principal.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_titulo_principal.add_theme_font_size_override("font_size", 64)
 	_titulo_principal.add_theme_color_override("font_color", COLOR_TITULO)
@@ -579,7 +581,7 @@ func _construir_ui() -> void:
 	_titulo_principal.modulate.a = 0.0
 	capa_ui.add_child(_titulo_principal)
 	_titulo_sub = Label.new()
-	_titulo_sub.text = String(textos[1]) if textos.size() > 1 else ""
+	_titulo_sub.text = Idioma.T(String(textos[1])) if textos.size() > 1 else ""
 	_titulo_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_titulo_sub.add_theme_font_size_override("font_size", 28)
 	_titulo_sub.add_theme_color_override("font_color", COLOR_SUBTITULO)
@@ -611,7 +613,7 @@ func _construir_ui() -> void:
 	columna.add_theme_constant_override("separation", 12)
 	_fin_panel.add_child(columna)
 	var titulo_fin := Label.new()
-	titulo_fin.text = _nombre_fin()
+	titulo_fin.text = Idioma.T(_nombre_fin())
 	titulo_fin.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	titulo_fin.add_theme_font_size_override("font_size", 28)
 	titulo_fin.add_theme_color_override("font_color", COLOR_TITULO)
@@ -623,7 +625,7 @@ func _construir_ui() -> void:
 	texto_fin.add_theme_color_override("font_color", COLOR_SUBTITULO)
 	columna.add_child(texto_fin)
 	var boton_repetir := Button.new()
-	boton_repetir.text = "↻  VER DE NUEVO"
+	boton_repetir.text = Idioma.T("↻  VER DE NUEVO")
 	boton_repetir.add_theme_font_size_override("font_size", 22)
 	boton_repetir.add_theme_color_override("font_color", COLOR_TITULO)
 	boton_repetir.custom_minimum_size = Vector2(0, 56)
@@ -1093,11 +1095,11 @@ func _chispas_en(pos: Vector2, n: int, radio: float) -> void:
 		await get_tree().create_timer(0.12).timeout
 
 
-func _formacion_pop(quien: String, destinos: Array, escalon: float, gen: int, modulate: Color = Color(-1, -1, -1, -1)) -> void:
+func _formacion_pop(quien: String, destinos: Array, escalon: float, gen: int, color_tinte: Color = Color(-1, -1, -1, -1)) -> void:
 	var sprite: AnimatedSprite2D = _personajes.get(quien)
 	if sprite == null:
 		return
-	var tinte: Color = modulate if modulate.r >= 0.0 else sprite.modulate
+	var tinte: Color = color_tinte if color_tinte.r >= 0.0 else sprite.modulate
 	for destino in destinos:
 		if gen != _generacion:
 			return

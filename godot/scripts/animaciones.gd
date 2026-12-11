@@ -19,6 +19,8 @@
 # construidos por codigo desde las tiras. Sin video, sin audio.
 extends Node2D
 
+const Idioma = preload("res://scripts/idioma.gd")
+
 signal intro_terminada
 signal captura_terminada
 signal coronacion_terminada
@@ -144,7 +146,7 @@ func animar_intro_x12(nodo_tablero: Node2D, geometria: Dictionary,
 	var tamano: int = geometria["tamano"]
 	var color_circulo: Color = opciones.get("color_circulo", COLOR_CIRCULO_ARCANO)
 	var color_circulo_negras: Color = opciones.get("color_circulo_negras", color_circulo)
-	var titulo: String = opciones.get("titulo", "¡×%d!" % cantidad)
+	var titulo: String = opciones.get("titulo", Idioma.T("¡×%d!", [cantidad]))
 
 	# Casillas iniciales de cada bando (filas de casillas oscuras).
 	var casillas_blancas: Array = _casillas_iniciales(tamano, true, cantidad)
@@ -370,7 +372,7 @@ func animar_coronacion(nodo_tablero: Node2D, sprite_pieza: AnimatedSprite2D,
 		T_CORONACION_RAPIDA if rapida else 0.3)
 	_pop(sprite_pieza, 1.15)
 	if not rapida:
-		_texto_flotante(nodo_tablero, geometria, "¡Rey!")
+		_texto_flotante(nodo_tablero, geometria, Idioma.T("¡Rey!"))
 	await get_tree().create_timer(T_CORONACION_RAPIDA if rapida else T_CORONACION).timeout
 	if gen != _generacion:
 		return
@@ -582,7 +584,7 @@ func _casillas_iniciales(tamano: int, blancas: bool, cantidad: int) -> Array:
 	# Casillas oscuras de las filas iniciales de cada bando, en el
 	# mismo orden que el motor las coloca (nueva_partida): blancas en
 	# las ultimas filas, negras en las primeras.
-	var filas_por_bando: int = cantidad / (tamano / 2)
+	var filas_por_bando: int = int(cantidad / (tamano / 2.0))
 	var casillas: Array = []
 	if blancas:
 		for fila in range(tamano - filas_por_bando, tamano):
@@ -601,7 +603,7 @@ func _pos_original(geometria: Dictionary, blancas: bool) -> Vector2:
 	# El original aparece en el centro de su lado del tablero.
 	var tamano: int = geometria["tamano"]
 	var fila: int = tamano - 1 if blancas else 0
-	var columna: int = tamano / 2
+	var columna: int = int(tamano / 2.0)
 	while not _es_oscura(fila, columna) and columna > 0:
 		columna -= 1
 	return _centro_casilla(geometria, fila, columna)
@@ -730,8 +732,8 @@ func _deslizar_a_pos(sprite: AnimatedSprite2D, destino_pos: Vector2,
 # Efectos pequenos reutilizables
 # ------------------------------------------------------------------
 
-func _crear_circulo(nodo_tablero: Node2D, pos: Vector2, escala: int,
-		color: Color) -> AnimatedSprite2D:
+func _crear_circulo(_nodo_tablero: Node2D, pos: Vector2, escala: int,
+		tinte: Color) -> AnimatedSprite2D:
 	# Circulo magico bajo los pies: los ultimos frames del pergamino
 	# ya dibujan un circulo de invocacion de chispas que crece. Si el
 	# circulo de Mira Forge se descarga algun dia, se cambia aqui por
@@ -740,7 +742,7 @@ func _crear_circulo(nodo_tablero: Node2D, pos: Vector2, escala: int,
 	circulo.sprite_frames = _f_circulo
 	circulo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	circulo.scale = Vector2(escala * 2, escala * 2)
-	circulo.modulate = color
+	circulo.modulate = tinte
 	circulo.position = pos + Vector2(0, 10.0 * escala)
 	circulo.play("circulo")
 	_capa().add_child(circulo)
@@ -778,7 +780,7 @@ func _desvanecer_nodo(nodo: Node2D) -> void:
 	tween.tween_property(nodo, "modulate:a", 0.0, 0.3)
 
 
-func _destello(nodo_tablero: Node2D) -> void:
+func _destello(_nodo_tablero: Node2D) -> void:
 	# Destello blanco de 2-3 frames sobre toda la escena de combate.
 	var capa_flash := CanvasLayer.new()
 	capa_flash.layer = 5
@@ -800,15 +802,15 @@ func _destello(nodo_tablero: Node2D) -> void:
 	tween.tween_property(rect, "color:a", 0.0, 0.13)
 
 
-func _chispa(nodo_tablero: Node2D, pos: Vector2, escala: float,
-		color: Color) -> void:
+func _chispa(_nodo_tablero: Node2D, pos: Vector2, escala: float,
+		tinte: Color) -> void:
 	# Chispa al aterrizar cada copia (fx_status_heal tintado: el verde
 	# es de curacion, asi que aqui va dorado o gris segun el momento).
 	var chispa := AnimatedSprite2D.new()
 	chispa.sprite_frames = _f_chispa
 	chispa.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	chispa.scale = Vector2(escala, escala)
-	chispa.modulate = color
+	chispa.modulate = tinte
 	chispa.position = pos
 	chispa.play("chispa")
 	_capa().add_child(chispa)
@@ -836,7 +838,7 @@ func _temblor(sprite: AnimatedSprite2D, pos_base: Vector2,
 	tween.tween_property(sprite, "position:x", pos_base.x, maxf(duracion - 0.12, 0.01))
 
 
-func _texto_flotante(nodo_tablero: Node2D, geometria: Dictionary,
+func _texto_flotante(_nodo_tablero: Node2D, geometria: Dictionary,
 		texto: String) -> void:
 	# Texto breve ARRIBA del tablero, nunca sobre el. Si la escena no
 	# reserva ~40 px sobre el tablero, el texto se apoya en el borde

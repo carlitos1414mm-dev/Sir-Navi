@@ -28,6 +28,7 @@ const VozCinematica = preload("res://scripts/cinematicas/voz_cinematica.gd")
 const MapaTiles = preload("res://scripts/mapa_tiles.gd")
 const EstadoJuego = preload("res://scripts/estado_juego.gd")
 const Guardado = preload("res://scripts/guardado.gd")
+const Idioma = preload("res://scripts/idioma.gd")
 
 # --- Assets (res://assets/, los mismos del juego) ---
 const RUTA_IDLE := "res://assets/knight_idle_down.png"
@@ -125,6 +126,7 @@ var _f_chispa: SpriteFrames
 
 
 func _ready() -> void:
+	Idioma.inicializar()
 	_construir_frames()
 	_construir_plaza()
 	_construir_personajes()
@@ -346,7 +348,7 @@ func _construir_ui() -> void:
 	# Boton SALTAR (siempre visible, arriba a la derecha).
 	_boton_saltar = Button.new()
 	_boton_saltar.name = "Saltar"
-	_boton_saltar.text = "SALTAR ▸"
+	_boton_saltar.text = Idioma.T("SALTAR ▸")
 	_boton_saltar.add_theme_font_size_override("font_size", 22)
 	_boton_saltar.add_theme_color_override("font_color", Color(1.0, 0.85, 0.4))
 	var estilo := StyleBoxFlat.new()
@@ -372,7 +374,7 @@ func _construir_ui() -> void:
 	_titulo_fondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	capa_ui.add_child(_titulo_fondo)
 	_titulo_principal = Label.new()
-	_titulo_principal.text = "EL IMPERIO DEL TABLERO"
+	_titulo_principal.text = Idioma.T("EL IMPERIO DEL TABLERO")
 	_titulo_principal.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_titulo_principal.add_theme_font_size_override("font_size", 64)
 	_titulo_principal.add_theme_color_override("font_color", COLOR_TITULO)
@@ -387,7 +389,7 @@ func _construir_ui() -> void:
 	_titulo_principal.modulate.a = 0.0
 	capa_ui.add_child(_titulo_principal)
 	_titulo_sub = Label.new()
-	_titulo_sub.text = "La historia de Sir Navi"
+	_titulo_sub.text = Idioma.T("La historia de Sir Navi")
 	_titulo_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_titulo_sub.add_theme_font_size_override("font_size", 28)
 	_titulo_sub.add_theme_color_override("font_color", COLOR_SUBTITULO)
@@ -420,19 +422,19 @@ func _construir_ui() -> void:
 	columna.add_theme_constant_override("separation", 12)
 	_fin_panel.add_child(columna)
 	var titulo_fin := Label.new()
-	titulo_fin.text = "Fin de la escena 1"
+	titulo_fin.text = Idioma.T("Fin de la escena 1")
 	titulo_fin.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	titulo_fin.add_theme_font_size_override("font_size", 28)
 	titulo_fin.add_theme_color_override("font_color", COLOR_TITULO)
 	columna.add_child(titulo_fin)
 	var texto_fin := Label.new()
-	texto_fin.text = "La carta del abuelo · Sir Navi"
+	texto_fin.text = Idioma.T("La carta del abuelo · Sir Navi")
 	texto_fin.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	texto_fin.add_theme_font_size_override("font_size", 18)
 	texto_fin.add_theme_color_override("font_color", COLOR_SUBTITULO)
 	columna.add_child(texto_fin)
 	var boton_repetir := Button.new()
-	boton_repetir.text = "↻  VER DE NUEVO"
+	boton_repetir.text = Idioma.T("↻  VER DE NUEVO")
 	boton_repetir.add_theme_font_size_override("font_size", 22)
 	boton_repetir.add_theme_color_override("font_color", COLOR_TITULO)
 	boton_repetir.custom_minimum_size = Vector2(0, 56)

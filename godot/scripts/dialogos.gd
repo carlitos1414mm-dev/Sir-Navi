@@ -19,6 +19,7 @@ extends Control
 signal dialogo_terminado
 
 const Datos = preload("../datos/dialogos_datos.gd")
+const Idioma = preload("res://scripts/idioma.gd")
 
 const COLOR_FONDO := Color(0.09, 0.08, 0.12, 0.95)
 const COLOR_BORDE := Color(0.85, 0.72, 0.35)
@@ -140,7 +141,7 @@ func _construir_ui() -> void:
 	# toque sobre el llega a su senal pressed; el resto de la
 	# pantalla llega al _gui_input de la raiz. Ambos avanzan.
 	_boton_continuar = Button.new()
-	_boton_continuar.text = "TOCA PARA CONTINUAR ▸"
+	_boton_continuar.text = Idioma.T("TOCA PARA CONTINUAR ▸")
 	_boton_continuar.add_theme_font_size_override("font_size", 24)
 	_boton_continuar.add_theme_color_override("font_color", COLOR_NOMBRE)
 	_boton_continuar.custom_minimum_size = Vector2(0, 56)
@@ -228,11 +229,13 @@ func avanzar() -> bool:
 
 func _mostrar_pagina_actual() -> void:
 	var pagina: Dictionary = _paginas[_indice]
-	_etiqueta_nombre.text = String(pagina.get("nombre", ""))
+	# Nombre y texto pasan por Idioma.T(): aquí se traducen TODOS los
+	# diálogos del juego (datos, cinemáticas, datos curiosos, jefes).
+	_etiqueta_nombre.text = Idioma.T(String(pagina.get("nombre", "")))
 	_etiqueta_nombre.visible = _etiqueta_nombre.text != ""
-	_etiqueta_texto.text = String(pagina.get("texto", ""))
+	_etiqueta_texto.text = Idioma.T(String(pagina.get("texto", "")))
 	_etiqueta_pista.text = "%d / %d" % [_indice + 1, _paginas.size()]
-	_boton_continuar.text = "TOCA PARA CONTINUAR ▸" if _indice < _paginas.size() - 1 else "TOCA PARA CERRAR ▸"
+	_boton_continuar.text = Idioma.T("TOCA PARA CONTINUAR ▸") if _indice < _paginas.size() - 1 else Idioma.T("TOCA PARA CERRAR ▸")
 	_actualizar_retrato(String(pagina.get("retrato", "")))
 
 

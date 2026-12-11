@@ -37,6 +37,7 @@ const EncuentroJefe = preload("res://scripts/encuentro_jefe.gd")
 const EstadoJuego = preload("res://scripts/estado_juego.gd")
 const Guardado = preload("res://scripts/guardado.gd")
 const Minimapa = preload("res://scripts/minimapa.gd")
+const Idioma = preload("res://scripts/idioma.gd")
 
 const ZOOM_CAMARA := 1.5
 
@@ -77,6 +78,7 @@ var _etiqueta_mision: Label = null
 
 
 func _ready() -> void:
+	Idioma.inicializar()
 	y_sort_enabled = true
 	# Entrada con destino (desde el minimapa): el carrier manda
 	# sobre el @export del .tscn.
@@ -99,7 +101,7 @@ func _ready() -> void:
 	Guardado.marcar_ultima_region(datos_g, region_id)
 	Guardado.guardar(datos_g)
 	if _cofre_activo:
-		mostrar_aviso("Misión: encuentra la caja del abuelo", 4.0)
+		mostrar_aviso(Idioma.T("Misión: encuentra la caja del abuelo"), 4.0)
 
 
 func _construir() -> void:
@@ -345,7 +347,7 @@ func _construir_hud() -> void:
 	add_child(capa)
 
 	var titulo := Label.new()
-	titulo.text = "%d · %s" % [int(_datos["orden"]), _datos["nombre"]]
+	titulo.text = "%d · %s" % [int(_datos["orden"]), Idioma.T(String(_datos["nombre"]))]
 	titulo.add_theme_font_size_override("font_size", 30)
 	titulo.add_theme_color_override("font_color", Color(1, 0.96, 0.85))
 	titulo.add_theme_color_override("font_outline_color", Color(0, 0, 0))
@@ -354,7 +356,7 @@ func _construir_hud() -> void:
 	capa.add_child(titulo)
 
 	var subtitulo := Label.new()
-	subtitulo.text = _datos["descripcion"]
+	subtitulo.text = Idioma.T(String(_datos["descripcion"]))
 	subtitulo.add_theme_font_size_override("font_size", 18)
 	subtitulo.add_theme_color_override("font_color", Color(1, 0.96, 0.85))
 	subtitulo.add_theme_color_override("font_outline_color", Color(0, 0, 0))
@@ -365,7 +367,7 @@ func _construir_hud() -> void:
 	# Etiqueta de mision (solo Espana con la carta pendiente):
 	# la visibilidad la pone _configurar_mision().
 	_etiqueta_mision = Label.new()
-	_etiqueta_mision.text = "★ Misión: encuentra la caja del abuelo junto a la casita"
+	_etiqueta_mision.text = Idioma.T("★ Misión: encuentra la caja del abuelo junto a la casita")
 	_etiqueta_mision.add_theme_font_size_override("font_size", 20)
 	_etiqueta_mision.add_theme_color_override("font_color", Color(1.0, 0.85, 0.4))
 	_etiqueta_mision.add_theme_color_override("font_outline_color", Color(0, 0, 0))
@@ -375,7 +377,7 @@ func _construir_hud() -> void:
 	capa.add_child(_etiqueta_mision)
 
 	var boton_salir := Button.new()
-	boton_salir.text = "Salir al mapa"
+	boton_salir.text = Idioma.T("Salir al mapa")
 	boton_salir.add_theme_font_size_override("font_size", 20)
 	boton_salir.pressed.connect(_salir)
 	capa.add_child(boton_salir)
@@ -677,14 +679,14 @@ func _actualizar_npc_cercano() -> void:
 	else:
 		_pad.set_accion_visible(true)
 		if cercano.rol == "npc":
-			_pad.set_accion_texto("Hablar")
+			_pad.set_accion_texto(Idioma.T("Hablar"))
 		elif cercano.rol == "jefe":
-			_pad.set_accion_texto("Retar al jefe")
+			_pad.set_accion_texto(Idioma.T("Retar al jefe"))
 		else:
-			_pad.set_accion_texto("Retar")
+			_pad.set_accion_texto(Idioma.T("Retar"))
 	if _cofre_cercano:
 		_pad.set_accion_visible(true)
-		_pad.set_accion_texto("Abrir el cofre")
+		_pad.set_accion_texto(Idioma.T("Abrir el cofre"))
 		_npc_cercano = null  # el cofre manda sobre el NPC si coinciden
 
 

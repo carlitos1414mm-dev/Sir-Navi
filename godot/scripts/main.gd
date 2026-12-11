@@ -19,6 +19,7 @@ const Guardado = preload("res://scripts/guardado.gd")
 const EncuentroJefe = preload("res://scripts/encuentro_jefe.gd")
 const EstadoJuego = preload("res://scripts/estado_juego.gd")
 const Minimapa = preload("res://scripts/minimapa.gd")
+const Idioma = preload("res://scripts/idioma.gd")
 
 const COLOR_REY := Color(1.0, 0.84, 0.25)
 const COLOR_MARCO_UI := Color(0.85, 0.72, 0.35)
@@ -80,9 +81,16 @@ var _pausa_abierta := false
 var _boton_pausa: Button
 var _etiqueta_pausa_estado: Label
 var _etiqueta_pausa_resultado: Label
+var _titulo_pausa: Label
 var _boton_volver_jugar: Button
+var _boton_reanudar_pausa: Button
 var _boton_rendirse_pausa: Button
+var _boton_mapa_pausa: Button
 var _boton_sonido_pausa: Button
+var _boton_salir_pausa: Button
+var _fila_idioma_pausa: HBoxContainer
+var _boton_es_pausa: Button
+var _boton_en_pausa: Button
 # Partida terminada (victoria, derrota o tablas): la pausa muestra el
 # resultado y "Volver a jugar".
 var _partida_terminada := false
@@ -117,6 +125,7 @@ var _boton_sonido: Button
 
 
 func _ready() -> void:
+	Idioma.inicializar()
 	_crear_frames()
 	_audio = AudioScript.new()
 	_audio.name = "Audio"
@@ -303,7 +312,7 @@ func _guardar_flag_cinematica(clave: String) -> void:
 
 # Escena 02 (vista o saltada): el hechizo suena igual despues,
 # asi que el flag se pone en ambos casos (plan §3.4).
-func _al_fin_primer_hechizo(cine: Node2D) -> void:
+func _al_fin_primer_hechizo(_cine: Node2D) -> void:
 	EstadoJuego.hechizo_x12_visto = true
 	_guardar_flag_cinematica("hechizo_x12_visto")
 	_lanzar_intro_x12()
@@ -311,7 +320,7 @@ func _al_fin_primer_hechizo(cine: Node2D) -> void:
 
 # Escena 05 (vista o saltada): el Gran Hechizo no se repite; la
 # escena 06 sigue sonando despues (plan §5.6.4).
-func _al_fin_gran_hechizo(cine: Node2D) -> void:
+func _al_fin_gran_hechizo(_cine: Node2D) -> void:
 	EstadoJuego.gran_hechizo_visto = true
 	_guardar_flag_cinematica("gran_hechizo_visto")
 	_mostrar_cinematica("res://escenas/cinematica_escena_06.tscn",
@@ -406,7 +415,7 @@ func _al_rendirse() -> void:
 		return
 	_fin_procesado = true
 	_partida_terminada = true
-	_resultado_final = "Te has rendido. Ganan las negras."
+	_resultado_final = Idioma.T("Te has rendido. Ganan las negras.")
 	_audio.reproducir("derrota")
 	_etiqueta_estado.text = _resultado_final
 	_refrescar_panel()
@@ -442,9 +451,13 @@ func _al_cerrar_minimapa() -> void:
 		_jugar_rival_si_toca()
 
 
+func _texto_sonido() -> String:
+	return Idioma.T("Sonido: no") if _audio.esta_silenciado() else Idioma.T("Sonido: sí")
+
+
 func _al_sonido() -> void:
 	_audio.silenciar(not _audio.esta_silenciado())
-	var texto: String = "Sonido: no" if _audio.esta_silenciado() else "Sonido: sí"
+	var texto: String = _texto_sonido()
 	_boton_sonido.text = texto
 	if _boton_sonido_pausa != null:
 		_boton_sonido_pausa.text = texto
@@ -480,7 +493,7 @@ func _centro_casilla(fila: int, columna: int) -> Vector2:
 # Numeracion clasica 1-32 (8x8) o 1-50 (10x10) para los textos.
 func _casilla_clasica(fila: int, columna: int) -> int:
 	var n: int = int(_estado["reglas"]["tamano"])
-	return fila * (n / 2) + columna / 2 + 1
+	return fila * int(n / 2.0) + int(columna / 2.0) + 1
 
 
 func _sprite_en(casilla: Vector2i) -> AnimatedSprite2D:
@@ -558,7 +571,7 @@ func _construir_ui() -> void:
 	_etiqueta_medallas.add_theme_color_override("font_color", Color(1.0, 0.85, 0.5))
 	_etiqueta_medallas.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	_etiqueta_medallas.add_theme_constant_override("outline_size", 6)
-	_etiqueta_medallas.text = "Medallas (un uso por combate):"
+	_etiqueta_medallas.text = Idioma.T("Medallas (un uso por combate):")
 	_etiqueta_medallas.visible = false
 	add_child(_etiqueta_medallas)
 
@@ -570,7 +583,7 @@ func _construir_ui() -> void:
 	_selector_variante = OptionButton.new()
 	_selector_variante.add_theme_font_size_override("font_size", 22)
 	for id in ["espana", "rusia", "italia", "brasil", "internacional"]:
-		var nombre: String = DatosDialogos.nombre_region(id)
+		var nombre: String = Idioma.T(DatosDialogos.nombre_region(id))
 		var indice: int = _selector_variante.item_count
 		_selector_variante.add_item(nombre, indice)
 		_selector_variante.set_item_metadata(indice, id)
@@ -583,7 +596,7 @@ func _construir_ui() -> void:
 	# que los busca por meta no rompa, pero no se ven ni se pulsan
 	# durante el combate; sus acciones viven en el menu de pausa.
 	var boton_rendirse := Button.new()
-	boton_rendirse.text = "Rendirse"
+	boton_rendirse.text = Idioma.T("Rendirse")
 	boton_rendirse.add_theme_font_size_override("font_size", 22)
 	boton_rendirse.pressed.connect(_al_rendirse)
 	boton_rendirse.visible = false
@@ -591,7 +604,7 @@ func _construir_ui() -> void:
 	boton_rendirse.set_meta("es_boton_rendirse", true)
 
 	var boton_mapa := Button.new()
-	boton_mapa.text = "Mapa del mundo"
+	boton_mapa.text = Idioma.T("Mapa del mundo")
 	boton_mapa.add_theme_font_size_override("font_size", 22)
 	boton_mapa.pressed.connect(_al_mapa)
 	boton_mapa.visible = false
@@ -599,7 +612,7 @@ func _construir_ui() -> void:
 	boton_mapa.set_meta("es_boton_mapa", true)
 
 	_boton_sonido = Button.new()
-	_boton_sonido.text = "Sonido: sí"
+	_boton_sonido.text = Idioma.T("Sonido: sí")
 	_boton_sonido.add_theme_font_size_override("font_size", 22)
 	_boton_sonido.pressed.connect(_al_sonido)
 	_boton_sonido.visible = false
@@ -618,7 +631,7 @@ func _construir_ui() -> void:
 	# Indicador "Pensando..." (con puntos animados): en la franja
 	# superior, centrado; solo mientras el jefe calcula su jugada.
 	_etiqueta_pensando = Label.new()
-	_etiqueta_pensando.text = "Pensando"
+	_etiqueta_pensando.text = Idioma.T("Pensando")
 	_etiqueta_pensando.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_etiqueta_pensando.add_theme_font_size_override("font_size", 24)
 	_etiqueta_pensando.add_theme_color_override("font_color", Color(1.0, 0.85, 0.4))
@@ -631,7 +644,7 @@ func _construir_ui() -> void:
 	# franja superior del tablero (reservada para "¡×12!" solo
 	# durante la intro), para no tapar ninguna pieza.
 	_etiqueta_pista = Label.new()
-	_etiqueta_pista.text = "Toca una de tus piezas blancas"
+	_etiqueta_pista.text = Idioma.T("Toca una de tus piezas blancas")
 	_etiqueta_pista.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_etiqueta_pista.add_theme_font_size_override("font_size", 28)
 	_etiqueta_pista.add_theme_color_override("font_color", Color(1.0, 0.85, 0.4))
@@ -685,7 +698,7 @@ func _construir_botones_medalla() -> void:
 	var medallas: PackedStringArray = _datos.get("medallas", PackedStringArray())
 	for id_medalla in medallas:
 		var boton := Button.new()
-		boton.text = String(NOMBRES_BONUS.get(id_medalla, id_medalla))
+		boton.text = Idioma.T(String(NOMBRES_BONUS.get(id_medalla, id_medalla)))
 		boton.add_theme_font_size_override("font_size", 20)
 		boton.custom_minimum_size = Vector2(200, 44)
 		boton.pressed.connect(_al_bonus.bind(id_medalla))
@@ -699,7 +712,7 @@ func _al_bonus(id_medalla: String) -> void:
 	if _secuencia_en_curso or _ia_pensando or _animador.esta_animando():
 		return
 	if not EncuentroJefe.bonus_disponible(_estado_bonus, id_medalla):
-		_etiqueta_estado.text = "Esa medalla ya se usó en este combate."
+		_etiqueta_estado.text = Idioma.T("Esa medalla ya se usó en este combate.")
 		return
 	EncuentroJefe.gastar_bonus(_estado_bonus, id_medalla)
 	_aplicar_bonus(id_medalla)
@@ -720,8 +733,8 @@ func _aplicar_bonus(id_medalla: String) -> void:
 				if Motor.es_oscura(fila, col):
 					oscuras.append(col)
 			_resaltados = [Vector2i(fila, oscuras[1]), Vector2i(fila, oscuras[3])]
-			_etiqueta_estado.text = "Puente firme: tu puente está en %d y %d. No lo rompas sin pensar." % [
-				_casilla_clasica(fila, oscuras[1]), _casilla_clasica(fila, oscuras[3])]
+			_etiqueta_estado.text = Idioma.T("Puente firme: tu puente está en %d y %d. No lo rompas sin pensar.", [
+				_casilla_clasica(fila, oscuras[1]), _casilla_clasica(fila, oscuras[3])])
 		"lobo":
 			# Aullido: avisa de las capturas que el rival TIENE ahora.
 			var clon: Dictionary = Motor.clonar_estado(_estado)
@@ -733,9 +746,9 @@ func _aplicar_bonus(id_medalla: String) -> void:
 						_casilla_clasica(j["desde"].x, j["desde"].y),
 						_casilla_clasica(j["hasta"].x, j["hasta"].y)])
 			if caps.is_empty():
-				_etiqueta_estado.text = "Aullido: el rival no tiene capturas forzadas ahora."
+				_etiqueta_estado.text = Idioma.T("Aullido: el rival no tiene capturas forzadas ahora.")
 			else:
-				_etiqueta_estado.text = "Aullido: el rival deberá capturar: %s." % ", ".join(caps)
+				_etiqueta_estado.text = Idioma.T("Aullido: el rival deberá capturar: %s.", [", ".join(caps)])
 		"columna":
 			# Muralla: resalta los destinos seguros (donde la ficha
 			# que llega no puede ser capturada en la siguiente jugada).
@@ -752,7 +765,7 @@ func _aplicar_bonus(id_medalla: String) -> void:
 						break
 				if segura:
 					_resaltados.append(j["hasta"])
-			_etiqueta_estado.text = "Muralla: %d destinos seguros marcados en dorado." % _resaltados.size()
+			_etiqueta_estado.text = Idioma.T("Muralla: %d destinos seguros marcados en dorado.", [_resaltados.size()])
 		"cafe":
 			# Tempo: busca una jugada de espera (tranquila, sin coronar
 			# y sin mover una ficha de la última fila).
@@ -766,13 +779,13 @@ func _aplicar_bonus(id_medalla: String) -> void:
 				if int(j["desde"].x) == n2 - 1:
 					continue
 				_resaltados = [j["hasta"]]
-				_etiqueta_estado.text = "Tempo: jugada de espera marcada en %d." % _casilla_clasica(j["hasta"].x, j["hasta"].y)
+				_etiqueta_estado.text = Idioma.T("Tempo: jugada de espera marcada en %d.", [_casilla_clasica(j["hasta"].x, j["hasta"].y)])
 				return
-			_etiqueta_estado.text = "Tempo: no hay jugada de espera clara ahora."
+			_etiqueta_estado.text = Idioma.T("Tempo: no hay jugada de espera clara ahora.")
 		"corona":
-			_etiqueta_estado.text = "¡Campeón del Mundo! La corona brilla sobre el tablero."
+			_etiqueta_estado.text = Idioma.T("¡Campeón del Mundo! La corona brilla sobre el tablero.")
 		_:
-			_etiqueta_estado.text = "Bonus usado."
+			_etiqueta_estado.text = Idioma.T("Bonus usado.")
 
 
 # ------------------------------------------------------------------
@@ -815,7 +828,8 @@ func _construir_pausa() -> void:
 	panel.add_child(columna)
 
 	var titulo := Label.new()
-	titulo.text = "Pausa"
+	_titulo_pausa = titulo
+	titulo.text = Idioma.T("Pausa")
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	titulo.add_theme_font_size_override("font_size", 32)
 	titulo.add_theme_color_override("font_color", COLOR_TEXTO_UI)
@@ -835,24 +849,92 @@ func _construir_pausa() -> void:
 	_etiqueta_pausa_resultado.visible = false
 	columna.add_child(_etiqueta_pausa_resultado)
 
-	_boton_volver_jugar = _boton_pausa_opcion(columna, "Volver a jugar")
+	_boton_volver_jugar = _boton_pausa_opcion(columna, Idioma.T("Volver a jugar"))
 	_boton_volver_jugar.pressed.connect(_al_nueva_partida)
 	_boton_volver_jugar.visible = false
 
-	var boton_reanudar := _boton_pausa_opcion(columna, "Reanudar")
-	boton_reanudar.pressed.connect(_cerrar_pausa)
+	_boton_reanudar_pausa = _boton_pausa_opcion(columna, Idioma.T("Reanudar"))
+	_boton_reanudar_pausa.pressed.connect(_cerrar_pausa)
 
-	_boton_rendirse_pausa = _boton_pausa_opcion(columna, "Rendirse")
+	_boton_rendirse_pausa = _boton_pausa_opcion(columna, Idioma.T("Rendirse"))
 	_boton_rendirse_pausa.pressed.connect(_al_rendirse)
 
-	var boton_mapa := _boton_pausa_opcion(columna, "Mapa del mundo")
-	boton_mapa.pressed.connect(_al_mapa_desde_pausa)
+	_boton_mapa_pausa = _boton_pausa_opcion(columna, Idioma.T("Mapa del mundo"))
+	_boton_mapa_pausa.pressed.connect(_al_mapa_desde_pausa)
 
-	_boton_sonido_pausa = _boton_pausa_opcion(columna, "Sonido: sí")
+	_boton_sonido_pausa = _boton_pausa_opcion(columna, Idioma.T("Sonido: sí"))
 	_boton_sonido_pausa.pressed.connect(_al_sonido)
 
-	var boton_salir := _boton_pausa_opcion(columna, "Salir al menú")
-	boton_salir.pressed.connect(_al_salir_menu)
+	_boton_salir_pausa = _boton_pausa_opcion(columna, Idioma.T("Salir al menú"))
+	_boton_salir_pausa.pressed.connect(_al_salir_menu)
+
+	# Selector de idioma en la pausa: cambia sin salir de la partida.
+	# Dos botones con el nombre de cada idioma; el activo va deshabilitado.
+	_fila_idioma_pausa = HBoxContainer.new()
+	_fila_idioma_pausa.add_theme_constant_override("separation", 16)
+	columna.add_child(_fila_idioma_pausa)
+	_boton_es_pausa = Button.new()
+	_boton_es_pausa.text = Idioma.T("Español")
+	_boton_es_pausa.add_theme_font_size_override("font_size", 22)
+	_boton_es_pausa.custom_minimum_size = Vector2(0, 52)
+	_boton_es_pausa.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_boton_es_pausa.pressed.connect(_al_idioma_es_pausa)
+	_fila_idioma_pausa.add_child(_boton_es_pausa)
+	_boton_en_pausa = Button.new()
+	_boton_en_pausa.text = Idioma.T("English")
+	_boton_en_pausa.add_theme_font_size_override("font_size", 22)
+	_boton_en_pausa.custom_minimum_size = Vector2(0, 52)
+	_boton_en_pausa.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_boton_en_pausa.pressed.connect(_al_idioma_en_pausa)
+	_fila_idioma_pausa.add_child(_boton_en_pausa)
+	_actualizar_botones_idioma_pausa()
+
+
+func _al_idioma_es_pausa() -> void:
+	Idioma.cambiar("es")
+	_refrescar_textos()
+
+
+func _al_idioma_en_pausa() -> void:
+	Idioma.cambiar("en")
+	_refrescar_textos()
+
+
+func _actualizar_botones_idioma_pausa() -> void:
+	if _boton_es_pausa != null:
+		_boton_es_pausa.disabled = Idioma.idioma() == "es"
+	if _boton_en_pausa != null:
+		_boton_en_pausa.disabled = Idioma.idioma() == "en"
+
+
+# Redibuja todos los textos visibles del combate en el idioma actual
+# (se llama al cambiar el idioma desde la pausa).
+func _refrescar_textos() -> void:
+	_etiqueta_medallas.text = Idioma.T("Medallas (un uso por combate):")
+	if _etiqueta_pista != null:
+		_etiqueta_pista.text = Idioma.T("Toca una de tus piezas blancas")
+	if _etiqueta_pensando != null and _etiqueta_pensando.visible:
+		_etiqueta_pensando.text = Idioma.T("Pensando") + ".".repeat(_pensando_puntos)
+	if _boton_sonido != null:
+		_boton_sonido.text = _texto_sonido()
+	if _titulo_pausa != null:
+		_titulo_pausa.text = Idioma.T("Pausa")
+	if _boton_volver_jugar != null:
+		_boton_volver_jugar.text = Idioma.T("Volver a jugar")
+	if _boton_reanudar_pausa != null:
+		_boton_reanudar_pausa.text = Idioma.T("Reanudar")
+	if _boton_rendirse_pausa != null:
+		_boton_rendirse_pausa.text = Idioma.T("Rendirse")
+	if _boton_mapa_pausa != null:
+		_boton_mapa_pausa.text = Idioma.T("Mapa del mundo")
+	if _boton_sonido_pausa != null:
+		_boton_sonido_pausa.text = _texto_sonido()
+	if _boton_salir_pausa != null:
+		_boton_salir_pausa.text = Idioma.T("Salir al menú")
+	_actualizar_botones_idioma_pausa()
+	_construir_botones_medalla()
+	_refrescar_panel()
+	_refrescar_pausa()
 
 
 func _boton_pausa_opcion(padre: Control, texto: String) -> Button:
@@ -919,7 +1001,7 @@ func _mostrar_pensando() -> void:
 		return
 	_pensando_puntos = 0
 	_pensando_tiempo = 0.0
-	_etiqueta_pensando.text = "Pensando"
+	_etiqueta_pensando.text = Idioma.T("Pensando")
 	_etiqueta_pensando.visible = true
 
 
@@ -934,7 +1016,7 @@ func _process(delta: float) -> void:
 		if _pensando_tiempo >= 0.4:
 			_pensando_tiempo = 0.0
 			_pensando_puntos = (_pensando_puntos + 1) % 4
-			_etiqueta_pensando.text = "Pensando" + ".".repeat(_pensando_puntos)
+			_etiqueta_pensando.text = Idioma.T("Pensando") + ".".repeat(_pensando_puntos)
 
 
 func _refrescar_panel() -> void:
@@ -943,12 +1025,12 @@ func _refrescar_panel() -> void:
 	var resultado: String = Motor.estado_partida(_estado)
 	var blancas: int = Motor.contar_piezas(_estado, Motor.BLANCAS)
 	var negras: int = Motor.contar_piezas(_estado, Motor.NEGRAS)
-	var turno: String = "Tú (blancas)" if int(_estado["turno"]) == Motor.BLANCAS else "Rival (negras)"
+	var turno: String = Idioma.T("Tú (blancas)") if int(_estado["turno"]) == Motor.BLANCAS else Idioma.T("Rival (negras)")
 	if not _oponente.is_empty():
-		_etiqueta_oponente.text = "Rival: %s" % String(_oponente.get("oponente_nombre", ""))
+		_etiqueta_oponente.text = Idioma.T("Rival: %s", [Idioma.T(String(_oponente.get("oponente_nombre", "")))])
 		_selector_variante.disabled = true
 	else:
-		_etiqueta_oponente.text = "Partida libre: rival entrenador"
+		_etiqueta_oponente.text = Idioma.T("Partida libre: rival entrenador")
 		_selector_variante.disabled = false
 	if not _ballot_jugadas.is_empty():
 		var textos: Array = []
@@ -956,24 +1038,24 @@ func _refrescar_panel() -> void:
 			textos.append("%d-%d" % [
 				_casilla_clasica(j["desde"].x, j["desde"].y),
 				_casilla_clasica(j["hasta"].x, j["hasta"].y)])
-		_etiqueta_ballot.text = "Sorteo del Sumo Sacerdote: %s" % ", ".join(textos)
+		_etiqueta_ballot.text = Idioma.T("Sorteo del Sumo Sacerdote: %s", [", ".join(textos)])
 	else:
 		_etiqueta_ballot.text = ""
 	match resultado:
 		Motor.EN_CURSO:
-			_etiqueta_estado.text = "Turno: %s · Tú %d · Rival %d" % [turno, blancas, negras]
+			_etiqueta_estado.text = Idioma.T("Turno: %s · Tú %d · Rival %d", [turno, blancas, negras])
 		Motor.GANA_BLANCAS:
-			_etiqueta_estado.text = "¡Victoria! Ganan las blancas."
+			_etiqueta_estado.text = Idioma.T("¡Victoria! Ganan las blancas.")
 			if not _resultado_sonado:
 				_resultado_sonado = true
 				_audio.reproducir("victoria")
 		Motor.GANA_NEGRAS:
-			_etiqueta_estado.text = "Derrota. Ganan las negras."
+			_etiqueta_estado.text = Idioma.T("Derrota. Ganan las negras.")
 			if not _resultado_sonado:
 				_resultado_sonado = true
 				_audio.reproducir("derrota")
 		Motor.TABLAS:
-			_etiqueta_estado.text = "Tablas. Nadie gana."
+			_etiqueta_estado.text = Idioma.T("Tablas. Nadie gana.")
 			if not _resultado_sonado:
 				_resultado_sonado = true
 				_audio.reproducir("derrota")
@@ -1007,7 +1089,6 @@ func _refrescar_piezas() -> void:
 func _draw() -> void:
 	if _estado.is_empty() or _celda <= 0.0:
 		return
-	var n: int = int(_estado["reglas"]["tamano"])
 	Tableros.dibujar_tablero(self, _paleta, _origen, _celda, get_viewport_rect().size)
 	if _estado.has("ultima_jugada"):
 		var ultima: Dictionary = _estado["ultima_jugada"]
@@ -1023,9 +1104,9 @@ func _draw() -> void:
 		draw_arc(centro_r, _celda * 0.32, 0.0, TAU, 48, Color(1.0, 0.84, 0.25), 4.0)
 
 
-func _marcar_casilla(casilla: Vector2i, color: Color) -> void:
+func _marcar_casilla(casilla: Vector2i, tinte: Color) -> void:
 	var rect := Rect2(_origen + Vector2(casilla.y * _celda, casilla.x * _celda), Vector2(_celda, _celda))
-	draw_rect(rect, color)
+	draw_rect(rect, tinte)
 
 
 func _unhandled_input(evento: InputEvent) -> void:
@@ -1115,13 +1196,13 @@ func _texto_cadena(golpe: int, total: int) -> String:
 		return ""
 	match golpe:
 		1:
-			return "¡PRIMER GOLPE!"
+			return Idioma.T("¡PRIMER GOLPE!")
 		2:
-			return "¡DOBLE CORTE!"
+			return Idioma.T("¡DOBLE CORTE!")
 		3:
-			return "¡TRIPLE CORTE!"
+			return Idioma.T("¡TRIPLE CORTE!")
 		_:
-			return "¡GOLPE ×%d!" % golpe
+			return Idioma.T("¡GOLPE ×%d!", [golpe])
 
 
 func _tras_jugada(jugada: Dictionary) -> void:
@@ -1233,11 +1314,11 @@ func _al_terminar_partida(resultado: String) -> void:
 		_partida_terminada = true
 		match resultado:
 			Motor.GANA_BLANCAS:
-				_resultado_final = "¡Victoria! Ganan las blancas."
+				_resultado_final = Idioma.T("¡Victoria! Ganan las blancas.")
 			Motor.GANA_NEGRAS:
-				_resultado_final = "Derrota. Ganan las negras."
+				_resultado_final = Idioma.T("Derrota. Ganan las negras.")
 			_:
-				_resultado_final = "Tablas. Nadie gana."
+				_resultado_final = Idioma.T("Tablas. Nadie gana.")
 		_refrescar_panel()
 		_etiqueta_estado.text = _resultado_final
 		_abrir_pausa()
@@ -1274,7 +1355,7 @@ func _al_terminar_partida(resultado: String) -> void:
 	# Victoria con historia: la pausa con el resultado se abre al
 	# cerrar el dialogo de ceremonia/victoria (_al_dialogo_terminado).
 	_partida_terminada = true
-	_resultado_final = "¡Victoria! Ganan las blancas."
+	_resultado_final = Idioma.T("¡Victoria! Ganan las blancas.")
 	_refrescar_panel()
 	_etiqueta_estado.text = _resultado_final
 	if _cinematica_activa == null and (_dialogos == null or not _dialogos.esta_activa()):

@@ -10,6 +10,7 @@
 extends RefCounted
 
 const Datos = preload("../datos/dialogos_datos.gd")
+const Idioma = preload("res://scripts/idioma.gd")
 
 # El bonus de cada medalla: 1 uso por combate. La Corona (cosmetica)
 # no tiene usos: su "bonus" es el circulo dorado y el titulo.
@@ -65,15 +66,15 @@ static func ceremonia_medalla(id_region: String) -> Dictionary:
 static func aviso_jefe(id_region: String) -> String:
 	match id_region:
 		"espana":
-			return "Don Alonso nunca regala nada. Gana por acumulación, jugada a jugada."
+			return Idioma.T("Don Alonso nunca regala nada. Gana por acumulación, jugada a jugada.")
 		"rusia":
-			return "Volkov calcula cada cadena de capturas hasta el final. Revisa la casilla de aterrizaje antes de aceptar un sacrificio."
+			return Idioma.T("Volkov calcula cada cadena de capturas hasta el final. Revisa la casilla de aterrizaje antes de aceptar un sacrificio.")
 		"italia":
-			return "La muralla de Vittoria no se atraviesa: cada ficha avanzada y sola será castigada."
+			return Idioma.T("La muralla de Vittoria no se atraviesa: cada ficha avanzada y sola será castigada.")
 		"brasil":
-			return "Mestre Antônio nunca pierde un final. Hay que ganarle antes de llegar ahí."
+			return Idioma.T("Mestre Antônio nunca pierde un final. Hay que ganarle antes de llegar ahí.")
 		"internacional":
-			return "Solrac juega con sorteo de 3 jugadas: ninguna línea memorizada sirve dos veces. En la revancha, los colores cambian."
+			return Idioma.T("Solrac juega con sorteo de 3 jugadas: ninguna línea memorizada sirve dos veces. En la revancha, los colores cambian.")
 	return ""
 
 
@@ -115,4 +116,4 @@ static func texto_bonus(id_medalla: String) -> String:
 	var m: Dictionary = Datos.medalla(id_medalla)
 	if m.is_empty():
 		return ""
-	return "%s — %s" % [String(m.get("bonus", "")), String(m.get("bonus_descripcion", ""))]
+	return "%s — %s" % [Idioma.T(String(m.get("bonus", ""))), Idioma.T(String(m.get("bonus_descripcion", "")))]

@@ -8,6 +8,7 @@
 extends RefCounted
 
 const Datos = preload("../datos/dialogos_datos.gd")
+const Idioma = preload("res://scripts/idioma.gd")
 
 const RUTA_GUARDADO := "user://damas_rpg_save.cfg"
 const SECCION := "progreso"
@@ -36,6 +37,9 @@ static func datos_por_defecto() -> Dictionary:
 		"capital_vista": false,
 		"capital_saltada": false,
 		"gran_hechizo_visto": false,
+		# Idioma de los subtitulos (v0.2.8): "es" o "en". Los guardados
+		# viejos no traen la clave y cargar() les pone este defecto.
+		"idioma": "es",
 	}
 
 
@@ -154,17 +158,23 @@ static func marcar_ultima_region(datos: Dictionary, id_region: String) -> Dictio
 
 
 # Resumen legible para la pantalla de progreso / depuracion.
+# Los textos pasan por Idioma.T(): nombres de medalla y de
+# movimiento se traducen; los ids del guardado se resuelven a su
+# nombre visible antes de traducir.
 static func resumen(datos: Dictionary) -> String:
 	var lineas: Array = []
-	lineas.append("Regiones desbloqueadas: %d / %d" % [
+	lineas.append(Idioma.T("Regiones desbloqueadas: %d / %d", [
 		(datos.get("regiones_desbloqueadas", PackedStringArray()) as PackedStringArray).size(),
-		orden_regiones().size()])
-	lineas.append("Medallas: %s" % ", ".join(datos.get("medallas", PackedStringArray())))
+		orden_regiones().size()]))
+	var nombres_medallas: Array = []
+	for id_medalla in datos.get("medallas", PackedStringArray()):
+		nombres_medallas.append(Idioma.T(String(Datos.medalla(String(id_medalla)).get("nombre", id_medalla))))
+	lineas.append(Idioma.T("Medallas: %s", [", ".join(nombres_medallas)]))
 	var movs: Array = []
 	for m in datos.get("movimientos", PackedStringArray()):
-		movs.append(Datos.nombres_movimientos().get(m, m))
-	lineas.append("Movimientos aprendidos (%d): %s" % [movs.size(), ", ".join(movs)])
-	lineas.append("Entrenadores vencidos: %d" % (datos.get("entrenadores_vencidos", PackedStringArray()) as PackedStringArray).size())
-	lineas.append("Jefes vencidos: %d" % (datos.get("jefes_vencidos", PackedStringArray()) as PackedStringArray).size())
-	lineas.append("Última región: %s" % Datos.nombre_region(String(datos.get("ultima_region", "espana"))))
+		movs.append(Idioma.T(String(Datos.nombres_movimientos().get(m, m))))
+	lineas.append(Idioma.T("Movimientos aprendidos (%d): %s", [movs.size(), ", ".join(movs)]))
+	lineas.append(Idioma.T("Entrenadores vencidos: %d", [(datos.get("entrenadores_vencidos", PackedStringArray()) as PackedStringArray).size()]))
+	lineas.append(Idioma.T("Jefes vencidos: %d", [(datos.get("jefes_vencidos", PackedStringArray()) as PackedStringArray).size()]))
+	lineas.append(Idioma.T("Última región: %s", [Idioma.T(Datos.nombre_region(String(datos.get("ultima_region", "espana"))))]))
 	return "\n".join(lineas)

@@ -28,6 +28,7 @@ signal cerrado
 
 const Datos = preload("res://scripts/regiones_datos.gd")
 const Guardado = preload("res://scripts/guardado.gd")
+const Idioma = preload("res://scripts/idioma.gd")
 
 const COLOR_TEXTO := Color(1.0, 0.96, 0.85)
 const COLOR_DORADO := Color(1.0, 0.84, 0.3)
@@ -65,14 +66,15 @@ static func abrir_desde(padre: Node, region_actual: String = "") -> Control:
 	capa.name = "CapaMinimapa"
 	capa.layer = 10
 	padre.add_child(capa)
-	var mini = load("res://scripts/minimapa.gd").new()
-	mini._capa = capa
-	mini._region_actual = region_actual
-	capa.add_child(mini)
-	return mini
+	var mapa_mini = load("res://scripts/minimapa.gd").new()
+	mapa_mini._capa = capa
+	mapa_mini._region_actual = region_actual
+	capa.add_child(mapa_mini)
+	return mapa_mini
 
 
 func _ready() -> void:
+	Idioma.inicializar()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_datos = Guardado.cargar()
 	if _region_actual == "":
@@ -107,7 +109,7 @@ func _construir() -> void:
 	add_child(panel)
 
 	var titulo := Label.new()
-	titulo.text = "El mundo de las damas"
+	titulo.text = Idioma.T("El mundo de las damas")
 	titulo.add_theme_font_size_override("font_size", 32)
 	titulo.add_theme_color_override("font_color", COLOR_TEXTO)
 	titulo.add_theme_color_override("font_outline_color", Color(0, 0, 0))
@@ -175,12 +177,12 @@ func _crear_boton_region(id_region: String) -> void:
 		velo.set_anchors_preset(Control.PRESET_FULL_RECT)
 		velo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		boton.add_child(velo)
-		var etiqueta := _etiqueta_estado("(bloqueado)", rect.size, COLOR_BLOQUEADO, 20)
+		var etiqueta := _etiqueta_estado(Idioma.T("(bloqueado)"), rect.size, COLOR_BLOQUEADO, 20)
 		etiqueta.position = Vector2(0, rect.size.y * 0.5 - 14)
 		boton.add_child(etiqueta)
 	else:
 		if Guardado.jefe_vencido(_datos, id_region):
-			var medalla := _etiqueta_estado("MEDALLA", rect.size, COLOR_DORADO, 16)
+			var medalla := _etiqueta_estado(Idioma.T("MEDALLA"), rect.size, COLOR_DORADO, 16)
 			medalla.position = Vector2(0, rect.size.y - 26)
 			boton.add_child(medalla)
 	if id_region == _region_actual:
@@ -194,7 +196,7 @@ func _crear_boton_region(id_region: String) -> void:
 		estilo_marco.set_border_width_all(4)
 		marco.add_theme_stylebox_override("panel", estilo_marco)
 		boton.add_child(marco)
-		var aqui := _etiqueta_estado("ESTÁS AQUÍ", rect.size, COLOR_DORADO, 18)
+		var aqui := _etiqueta_estado(Idioma.T("ESTÁS AQUÍ"), rect.size, COLOR_DORADO, 18)
 		aqui.position = Vector2(0, 4)
 		boton.add_child(aqui)
 	boton.pressed.connect(_al_elegir_region.bind(id_region))
@@ -204,12 +206,12 @@ func _crear_boton_region(id_region: String) -> void:
 	_botones[id_region] = boton
 
 
-func _etiqueta_estado(texto: String, tam_boton: Vector2, color: Color, tam_fuente: int) -> Label:
+func _etiqueta_estado(texto: String, tam_boton: Vector2, tinte: Color, tam_fuente: int) -> Label:
 	var etiqueta := Label.new()
 	etiqueta.text = texto
 	etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	etiqueta.add_theme_font_size_override("font_size", tam_fuente)
-	etiqueta.add_theme_color_override("font_color", color)
+	etiqueta.add_theme_color_override("font_color", tinte)
 	etiqueta.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	etiqueta.add_theme_constant_override("outline_size", 6)
 	etiqueta.size = Vector2(tam_boton.x, 28)
@@ -235,7 +237,7 @@ func _construir_detalle() -> void:
 	_detalle_bloqueo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 	var boton_cerrar := Button.new()
-	boton_cerrar.text = "Cerrar"
+	boton_cerrar.text = Idioma.T("Cerrar")
 	boton_cerrar.add_theme_font_size_override("font_size", 22)
 	boton_cerrar.position = Vector2(COLUMNA_POS.x, COLUMNA_POS.y + COLUMNA_TAM.y - 56)
 	boton_cerrar.size = Vector2(COLUMNA_TAM.x, 48)
@@ -243,10 +245,10 @@ func _construir_detalle() -> void:
 	add_child(boton_cerrar)
 
 
-func _etiqueta_detalle(padre: Control, tam_fuente: int, color: Color) -> Label:
+func _etiqueta_detalle(padre: Control, tam_fuente: int, tinte: Color) -> Label:
 	var etiqueta := Label.new()
 	etiqueta.add_theme_font_size_override("font_size", tam_fuente)
-	etiqueta.add_theme_color_override("font_color", color)
+	etiqueta.add_theme_color_override("font_color", tinte)
 	etiqueta.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	etiqueta.add_theme_constant_override("outline_size", 6)
 	etiqueta.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -256,26 +258,26 @@ func _etiqueta_detalle(padre: Control, tam_fuente: int, color: Color) -> Label:
 
 func _refrescar_detalle(id_region: String) -> void:
 	var datos_r: Dictionary = Datos.datos_region(id_region)
-	_detalle_titulo.text = "%d · %s" % [int(datos_r["orden"]), datos_r["nombre"]]
-	_detalle_descripcion.text = String(datos_r["descripcion"])
-	_detalle_jefe.text = "Jefe: %s" % String((datos_r["jefe"] as Dictionary).get("nombre", ""))
+	_detalle_titulo.text = "%d · %s" % [int(datos_r["orden"]), Idioma.T(String(datos_r["nombre"]))]
+	_detalle_descripcion.text = Idioma.T(String(datos_r["descripcion"]))
+	_detalle_jefe.text = Idioma.T("Jefe: %s", [String((datos_r["jefe"] as Dictionary).get("nombre", ""))])
 	if Guardado.jefe_vencido(_datos, id_region):
-		_detalle_medalla.text = "Medalla: %s" % String(datos_r["medalla"])
+		_detalle_medalla.text = Idioma.T("Medalla: %s", [Idioma.T(String(datos_r["medalla"]))])
 	else:
-		_detalle_medalla.text = "Medalla: vence al jefe para conseguirla"
-	_detalle_entrenadores.text = "Entrenadores vencidos: %d/4" % Datos.entrenadores_vencidos_en(_datos, id_region)
-	_detalle_progreso.text = "Regiones: %d/5 · Medallas: %d/5" % [
+		_detalle_medalla.text = Idioma.T("Medalla: vence al jefe para conseguirla")
+	_detalle_entrenadores.text = Idioma.T("Entrenadores vencidos: %d/4", [Datos.entrenadores_vencidos_en(_datos, id_region)])
+	_detalle_progreso.text = Idioma.T("Regiones: %d/5 · Medallas: %d/5", [
 		(_datos.get("regiones_desbloqueadas", PackedStringArray()) as PackedStringArray).size(),
-		(_datos.get("medallas", PackedStringArray()) as PackedStringArray).size()]
+		(_datos.get("medallas", PackedStringArray()) as PackedStringArray).size()])
 	if Guardado.esta_desbloqueada(_datos, id_region):
 		_detalle_bloqueo.text = ""
 	else:
 		var indice: int = Datos.ORDEN_REGIONES.find(id_region)
 		if indice > 0:
 			var anterior: String = String((Datos.datos_region(Datos.ORDEN_REGIONES[indice - 1])["jefe"] as Dictionary).get("nombre", ""))
-			_detalle_bloqueo.text = "Bloqueado: vence a %s para entrar en %s." % [anterior, datos_r["nombre"]]
+			_detalle_bloqueo.text = Idioma.T("Bloqueado: vence a %s para entrar en %s.", [anterior, Idioma.T(String(datos_r["nombre"]))])
 		else:
-			_detalle_bloqueo.text = "Bloqueado: %s todavía no está abierta." % datos_r["nombre"]
+			_detalle_bloqueo.text = Idioma.T("Bloqueado: %s todavía no está abierta.", [Idioma.T(String(datos_r["nombre"]))])
 
 
 func _al_seleccionar(id_region: String) -> void:
@@ -289,9 +291,9 @@ func _al_elegir_region(id_region: String) -> void:
 		var indice: int = Datos.ORDEN_REGIONES.find(id_region)
 		if indice > 0:
 			var anterior: String = String((Datos.datos_region(Datos.ORDEN_REGIONES[indice - 1])["jefe"] as Dictionary).get("nombre", ""))
-			mostrar_aviso("Bloqueado: vence a %s para entrar en %s." % [anterior, datos_r["nombre"]])
+			mostrar_aviso(Idioma.T("Bloqueado: vence a %s para entrar en %s.", [anterior, Idioma.T(String(datos_r["nombre"]))]))
 		else:
-			mostrar_aviso("Bloqueado: %s todavía no está abierta." % datos_r["nombre"])
+			mostrar_aviso(Idioma.T("Bloqueado: %s todavía no está abierta.", [Idioma.T(String(datos_r["nombre"]))]))
 		_refrescar_detalle(id_region)
 		return
 	region_elegida.emit(id_region)

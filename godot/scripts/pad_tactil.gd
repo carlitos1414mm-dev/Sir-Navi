@@ -8,6 +8,8 @@ extends CanvasLayer
 
 signal accion_pulsada
 
+const Idioma = preload("res://scripts/idioma.gd")
+
 var direccion := Vector2i.ZERO
 
 var _mantenidas := {}
@@ -27,7 +29,7 @@ func _ready() -> void:
 
 	_boton_accion = Button.new()
 	_boton_accion.name = "Accion"
-	_boton_accion.text = "Hablar"
+	_boton_accion.text = Idioma.T("Hablar")
 	_boton_accion.add_theme_font_size_override("font_size", 26)
 	_boton_accion.pressed.connect(func() -> void: accion_pulsada.emit())
 	_boton_accion.visible = false
@@ -70,8 +72,8 @@ func _recalcular_direccion() -> void:
 	direccion = dir
 
 
-func set_accion_visible(visible: bool) -> void:
-	_boton_accion.visible = visible
+func set_accion_visible(mostrar: bool) -> void:
+	_boton_accion.visible = mostrar
 
 
 func set_accion_texto(texto: String) -> void:
